@@ -5,7 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Twitter, Github } from "lucide-react";
 
 export default function BaseProfile() {
-  const avatarSrc = "/icon/my-icon.png";
+  const avatarSrc = "/icon/my-icon.webp";
   const [isAvatarLoaded, setIsAvatarLoaded] = useState(false);
 
   return (

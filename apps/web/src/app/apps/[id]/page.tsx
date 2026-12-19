@@ -4,6 +4,10 @@ import { NEXT_PUBLIC_BASE_URL } from "../../../../config";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
+// 未登録のIDは即404にする
+// (trueのままだと、存在しないURLごとに404ページがR2へ保存される)
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return apps.map((app) => ({
     id: app.id,

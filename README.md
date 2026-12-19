@@ -79,9 +79,9 @@
 #### **Frontend (Web Worker)**
 | 技術 | バージョン | 用途 |
 |------|-----------|------|
-| **Next.js** | 15.5.9 | Reactフレームワーク（App Router） |
+| **Next.js** | 16.5.3 | Reactフレームワーク（App Router） |
 | **React** | 19.x | UIライブラリ |
-| **OpenNext** | 1.14.8 | Next.js → Cloudflare Workers変換 |
+| **OpenNext** | 1.21.2 | Next.js → Cloudflare Workers変換 |
 | **Hono Client** | 4.x | 型安全なRPCクライアント |
 | **TailwindCSS** | 3.x | ユーティリティファーストCSS |
 | **Radix UI** | - | アクセシブルなUIコンポーネント |
@@ -111,16 +111,21 @@
 #### **Service Binding (Worker間通信)**
 - **認証方式**: `X-Internal-API-Key` ヘッダー
 - **メリット**:
-  - Cloudflareのリクエスト数を節約
-  - セキュリティ的に安全＆高速通信
+  - Workerを分割しても追加料金がかからない
+  - 公開URLを経由せずに、低遅延で呼び出せる
 
-#### **BFF (Backend for Frontend)**  
-- Next.js(フロントエンドサーバー)では、シークレットの環境変数(各種APIのトークン)を一切扱わない。  
-- 機密性の高い処理は全てHono.js(バックエンドサーバー)の方で行う。  
-- RSCのサーバー/クライアントの境界線に関するミスをしても安全(フールプルーフ的な)。  
-- **BFFの考え方**: フロントエンド専用のバックエンドを用意し、UIに必要なデータ取得や集約を担当させることで、フロントの実装を簡潔にする設計。  
-- **本プロジェクトの構成**: Web Worker は画面描画に専念し、API Worker が外部API連携・認証・データ整形を担うため、BFFに近い構成。  
-  
+#### **BFF (Backend for Frontend)**
+- GitHub/Qiitaのトークンは API Worker (Hono.js) だけが持ち、Web Worker (Next.js) には置かない。
+- Web Worker が持つ秘密情報は、API Worker を呼ぶための `INTERNAL_API_KEY` のみ。
+- 狙いは、Next.js側の実装ミスや脆弱性で外部APIのトークンが漏れるリスクを減らすこと。
+- 分離だけで安全になるわけではないため、次の対策を併用する。
+  - API Worker は `workers.dev` で公開せず、Service Binding からのみ呼び出す。
+  - API Worker で入力を検証し、公開してよいデータだけを返す。
+  - APIクライアントに `server-only` を付け、ブラウザ側のコードから読み込むとビルドが失敗するようにする。
+  - Next.js と依存パッケージを継続的に更新する。
+- **BFFの考え方**: フロントエンド専用のバックエンドを用意し、UIに必要なデータ取得や集約を担当させることで、フロントの実装を簡潔にする設計。
+- **本プロジェクトの構成**: Web Worker は画面描画に専念し、API Worker が外部API連携・認証・データ整形を担うため、BFFに近い構成。
+
 ## 📁 プロジェクト構造
 
 ```
@@ -224,9 +229,9 @@ GitHub Actions で R2 のオブジェクト削除を行うため、**R2のS3互�
    - **Create Account API token（推奨）**: アカウント全体で使用可能、手動で無効化するまで有効  
    - Create User API token: 個人ユーザーに紐付き、ユーザー削除で無効化
 4. **Permissions** を設定  
-   **Admin Read & Write** を選択（GitHub Actionsで削除操作を行うため必須）
+   **Object Read & Write** を選択（一覧取得と削除にはこの権限で足りる）
 5. **Bucket scope（任意）**  
-   「Apply to specific buckets only」を選び、`next-cache-bucket` を指定することも可能  
+   「Apply to specific buckets only」を選び、`next-cache-bucket` だけを指定（推奨）  
    （全バケットにアクセスするならスキップでOK）
 6. **トークン名**を設定  
    例: `github-actions-r2-cache-clear`
@@ -249,19 +254,19 @@ GitHub Actions で R2 のオブジェクト削除を行うため、**R2のS3互�
 
 | 変数名 | 種類 | 説明 | 値の例 |
 |--------|------|------|--------|
-| `GITHUB_TOKEN` | Secret | GitHub Personal Access Token | `github_pat_11BIBQZMI0...` |
-| `QIITA_TOKEN` | Secret | Qiita API トークン | `7185fa616ba95039...` |
-| `INTERNAL_API_KEY` | Secret | 内部 API 認証キー | `a7dnp4mdwOf5v62G...` |
+| `GITHUB_TOKEN` | Secret | GitHub Personal Access Token | `github_pat_xxxxxxxx...` |
+| `QIITA_TOKEN` | Secret | Qiita API トークン | `xxxxxxxxxxxxxxxx...` |
+| `INTERNAL_API_KEY` | Secret | 内部 API 認証キー | `（ランダムな文字列）` |
 
 #### Web Worker (OpenNext)
 **設定場所**: `Workers & Pages → (Web Worker名) → Settings → Variables`
 
 | 変数名 | 種類 | 説明 | 値の例 |
 |--------|------|------|--------|
-| `INTERNAL_API_KEY` | Secret | 内部 API 認証キー（API と同じ値） | `a7dnp4mdwOf5v62G...` |
+| `INTERNAL_API_KEY` | Secret | 内部 API 認証キー（API と同じ値） | `（ランダムな文字列）` |
 | `GITHUB_USERNAME` | Variable | GitHub ユーザー名 | `TweeTeaFOX223` |
 | `ZENN_USERNAME` | Variable | Zenn ユーザー名 | `tweeteafox300` |
-| `NEXT_PUBLIC_BASE_URL` | Variable | サイトの URL | `https://t2fox.pages.dev` |
+| `NEXT_PUBLIC_BASE_URL` | Variable | サイトの URL | `https://home.t2fox.workers.dev` |
 
 **注意**:
 - `INTERNAL_API_KEY` は API と Web で同じ値を設定してください
@@ -367,7 +372,7 @@ export const NEXT_PUBLIC_BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https:/
 
 ### 前提条件
 
-- Node.js 20.x
+- Node.js 24.x
 - pnpm 10.27.0
 - Cloudflare アカウント（Wrangler認証済み）
 
