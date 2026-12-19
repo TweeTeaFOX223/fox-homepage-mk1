@@ -14,6 +14,7 @@ export const QiitaArticleSchema = z.object({
   url: z.string().url(),
   title: z.string().min(1),
   tags: z.array(QiitaTagSchema),
+  private: z.boolean().optional(), // 限定共有記事かどうか
   created_at: z.string(),
   updated_at: z.string(),
   likes_count: z.number().optional(),

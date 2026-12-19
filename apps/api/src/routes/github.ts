@@ -13,7 +13,8 @@ const github = new Hono<{ Bindings: Bindings }>().get(
   zValidator(
     "param",
     z.object({
-      username: z.string().min(1).max(39),
+      // "../user" のようなパス操作で別のAPIを呼ばせない
+      username: z.string().min(1).max(39).regex(/^[A-Za-z0-9_-]+$/),
     })
   ),
   zValidator(

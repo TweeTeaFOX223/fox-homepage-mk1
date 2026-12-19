@@ -28,7 +28,7 @@ export class GitHubService {
       };
 
       const response = await fetch(
-        `${this.baseURL}/users/${username}/repos?sort=updated&per_page=${perPage}`,
+        `${this.baseURL}/users/${encodeURIComponent(username)}/repos?sort=updated&per_page=${perPage}`,
         { headers }
       );
 
