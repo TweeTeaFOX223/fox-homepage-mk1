@@ -14,8 +14,13 @@ type Bindings = {
 const app = new Hono<{ Bindings: Bindings }>()
   // 内部認証ミドルウェア
   .use('*', async (c, next) => {
-    const apiKey = c.req.header('X-Internal-API-Key');
-    if (apiKey !== c.env.INTERNAL_API_KEY) {
+    const expectedKey = c.env.INTERNAL_API_KEY;
+    // キー未設定時に undefined 同士の比較で認証を通過させない
+    if (!expectedKey) {
+      console.error('INTERNAL_API_KEY is not configured');
+      return c.json({ error: 'Server misconfigured' }, 500);
+    }
+    if (c.req.header('X-Internal-API-Key') !== expectedKey) {
       return c.json({ error: 'Unauthorized' }, 401);
     }
     await next();

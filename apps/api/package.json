@@ -11,13 +11,13 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "hono": "^4.13.5",
+    "hono": "^4.13.27",
     "@hono/zod-validator": "^0.2.0",
     "zod": "^3.23.0"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.0.0",
     "typescript": "^5.3.0",
-    "wrangler": "^4.59.1"
+    "wrangler": "^4.176.0"
   }
 }

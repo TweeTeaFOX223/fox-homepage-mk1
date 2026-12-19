@@ -39,7 +39,8 @@ export class QiitaService {
       const data = await response.json();
       const validated = QiitaArticleListSchema.parse(data);
 
-      return validated;
+      // このAPIは限定共有記事も返すので、公開記事だけに絞る
+      return validated.filter((article) => !article.private);
     } catch (error) {
       console.error("Error fetching Qiita articles:", error);
       throw error;

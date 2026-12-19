@@ -11,7 +11,7 @@ export class ZennService {
   async getUserArticles(username: string): Promise<ZennArticle[]> {
     try {
       const response = await fetch(
-        `${this.baseURL}/articles?username=${username}&order=latest`,
+        `${this.baseURL}/articles?username=${encodeURIComponent(username)}&order=latest`,
         {
           headers: {
             "Content-Type": "application/json",
@@ -37,7 +37,7 @@ export class ZennService {
   async getUserScraps(username: string): Promise<ZennScrap[]> {
     try {
       const response = await fetch(
-        `${this.baseURL}/scraps?username=${username}&order=latest`,
+        `${this.baseURL}/scraps?username=${encodeURIComponent(username)}&order=latest`,
         {
           headers: {
             "Content-Type": "application/json",
