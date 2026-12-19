@@ -41,6 +41,27 @@
     {
       "binding": "API",
       "service": "portfolio-api"
+    },
+    // ISRの再生成時に、キューが自分自身を呼び出すためのバインディング
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "home"
+    }
+  ],
+  // ISRの再生成キュー (Durable Object)
+  // https://opennext.js.org/cloudflare/caching
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "NEXT_CACHE_DO_QUEUE",
+        "class_name": "DOQueueHandler"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["DOQueueHandler"]
     }
   ]
 }
