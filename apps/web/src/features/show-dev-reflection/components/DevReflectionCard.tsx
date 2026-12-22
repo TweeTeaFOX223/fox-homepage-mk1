@@ -28,6 +28,7 @@ export default function DevReflectionCard({ article }: DevReflectionCardProps) {
             src={article.imageUrl}
             alt={article.title}
             className="h-full w-full object-cover"
+            loading="lazy"
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center text-xs text-muted-foreground font-semibold">
