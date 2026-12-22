@@ -8,8 +8,8 @@
     "build:worker": "opennextjs-cloudflare build",
     "start": "next start",
     "lint": "eslint .",
-    "type-check": "tsc --noEmit",
-    "deploy": "wrangler deploy"
+    "type-check": "next typegen && tsc --noEmit",
+    "deploy": "pnpm run build:worker && wrangler deploy"
   },
   "dependencies": {
     "@radix-ui/react-aspect-ratio": "^1.1.2",

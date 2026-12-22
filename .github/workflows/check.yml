@@ -1,0 +1,40 @@
+# lintと型チェック。プルリクエストのときと、デプロイの直前(deploy.ymlから呼び出し)に実行する
+name: Check
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    name: Lint and type check
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10.27.0
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint and type check
+        run: pnpm exec turbo lint type-check
+
+      # デプロイ時はこの後に本番用のビルドをするので、プルリクエストのときだけ確認する
+      - name: Build
+        if: github.event_name == 'pull_request'
+        run: pnpm run build

@@ -19,16 +19,16 @@ export default function ViewAllCard({
 }: ViewAllCardProps) {
   return (
     <Link href={href} className="block h-full">
-      <Card className="group flex flex-col h-full p-2 bg-gradient-to-br from-foreground/5 to-transparent border-2 border-foreground/20 rounded-lg shadow-sm hover:shadow-xl hover:border-foreground/40 transition-all duration-300 overflow-hidden cursor-pointer">
+      <Card className="group flex flex-col h-full p-2 bg-amber-50 border-2 border-amber-400 rounded-lg hover:border-amber-600 transition-colors duration-150 overflow-hidden cursor-pointer">
         <CardHeader>
           <CardTitle className="text-base sm:text-lg flex items-center justify-between">
             <span className="font-bold">{title}</span>
-            <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-2" />
+            <ArrowRight className="w-5 h-5 transition-transform duration-150 group-hover:translate-x-1" />
           </CardTitle>
         </CardHeader>
 
         <CardContent className="flex-grow space-y-3">
-          <div className="text-xl font-bold text-orange-600">
+          <div className="text-xl font-bold text-orange-700">
             全部で {totalCount} 個あります
           </div>
 
@@ -36,10 +36,10 @@ export default function ViewAllCard({
             {stats.map((stat, index) => (
               <div
                 key={index}
-                className="flex items-center justify-between px-3 py-2 rounded-md bg-background/50 border border-foreground/10"
+                className="flex items-center justify-between px-3 py-2 rounded-md bg-white border border-foreground/15"
               >
                 <span className="text-sm font-medium">{stat.label}</span>
-                <span className="text-sm font-bold text-orange-600">{stat.count} 個</span>
+                <span className="text-sm font-bold text-orange-700">{stat.count} 個</span>
               </div>
             ))}
           </div>

@@ -4,7 +4,7 @@ import { NEXT_PUBLIC_BASE_URL, GITHUB_USERNAME } from "../../../config";
 
 export const metadata = {
   metadataBase: new URL(NEXT_PUBLIC_BASE_URL),
-  title: "制作物一覧 - T2フォックスのホームページ",
+  title: "制作物一覧",
   description: "GitHub上で公開している制作物の一覧です。",
   openGraph: {
     title: "制作物一覧 - T2フォックスのホームページ",
@@ -27,9 +27,9 @@ export default async function RepositoriesPage() {
   const showTruncationWarning = repos.length >= 100;
 
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen">
       <div className="container mx-auto px-4 py-8">
-        <div className="w-full space-y-4 p-4">
+        <div className="w-full space-y-4 p-4 rounded-xl border-2 border-emerald-300 bg-background">
           <div className="relative p-6 pb-4">
             <h1 className="text-3xl md:text-4xl font-black text-center text-orange-500/95">
               GitHubリポジトリ

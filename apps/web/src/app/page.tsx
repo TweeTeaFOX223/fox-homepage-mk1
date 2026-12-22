@@ -28,52 +28,53 @@ export const metadata = {
 // ISR: 3600秒(1時間)ごとに再生成
 export const revalidate = 3600;
 
+/** 半透明の地色から背景の絵が透けないように敷く下地 */
+function OpaqueBase({ children }: { children: ReactNode }) {
+  return <div className="rounded-xl bg-background">{children}</div>;
+}
+
 type SectionCardProps = {
   children: ReactNode;
   className: string;
-  glowA: string;
-  glowB: string;
 };
 
-function SectionCard({ children, className, glowA, glowB }: SectionCardProps) {
+function SectionCard({ children, className }: SectionCardProps) {
   return (
-    <div
-      className={`relative overflow-hidden rounded-xl border-2 ${className}`}
-    >
-      <div className={`absolute inset-0 ${glowA}`}></div>
-      <div className={`absolute inset-0 ${glowB}`}></div>
-      <div className="relative">{children}</div>
-    </div>
+    <OpaqueBase>
+      <div className={`rounded-xl border-2 ${className}`}>{children}</div>
+    </OpaqueBase>
   );
 }
 
 function SectionSeparator() {
   return (
     <div className="my-8 md:my-12 lg:my-16">
-      <div className="h-3 w-full rounded-full bg-[repeating-linear-gradient(90deg,rgba(0,0,0,0.25)_0px,rgba(0,0,0,0.25)_22px,transparent_22px,transparent_32px)]" />
+      <div className="h-3 w-full rounded-full bg-[repeating-linear-gradient(90deg,#047857_0px,#047857_22px,transparent_22px,transparent_32px)]" />
     </div>
   );
 }
 
 export default function Home() {
   return (
-    <main id="top" className="min-h-screen bg-background">
+    <main id="top" className="min-h-screen">
       <div className="container mx-auto px-4 py-8">
-        <h1 className="mx-auto w-fit text-4xl md:text-5xl font-black tracking-wide text-orange-400">
-          <span className="block sm:inline">T2フォックス</span>
-          <span className="block sm:inline">のホームページ</span>
+        <h1 className="title-cloud -mt-4 text-4xl lg:text-5xl font-black tracking-wide text-orange-400">
+          <span className="title-cloud-text">
+            <span className="block sm:inline">T2フォックス</span>
+            <span className="block sm:inline">のホームページ</span>
+          </span>
         </h1>
-        <section id="profile" className="mt-8 scroll-my-16">
-          <BaseProfile />
+        <section id="profile" className="mt-4 scroll-my-16">
+          <OpaqueBase>
+            <BaseProfile />
+          </OpaqueBase>
         </section>
 
         <SectionSeparator />
 
         <section id="apps" className="scroll-my-16">
           <SectionCard
-            className="bg-gradient-to-br from-pink-500/10 via-fuchsia-500/10 to-amber-500/10 border-pink-500/20"
-            glowA="bg-[radial-gradient(circle_at_30%_20%,rgba(244,114,182,0.12),transparent_55%)]"
-            glowB="bg-[radial-gradient(circle_at_70%_80%,rgba(251,191,36,0.12),transparent_55%)]"
+            className="bg-pink-100/70 border-pink-300"
           >
             <div className="md:hidden">
               <AppList limit={3} />
@@ -86,9 +87,7 @@ export default function Home() {
 
         {/* <section id="interest-tech" className="mt-8 scroll-my-16">
           <SectionCard
-            className="bg-gradient-to-br from-slate-500/10 via-gray-500/10 to-emerald-500/10 border-slate-500/20"
-            glowA="bg-[radial-gradient(circle_at_25%_25%,rgba(148,163,184,0.12),transparent_55%)]"
-            glowB="bg-[radial-gradient(circle_at_75%_75%,rgba(16,185,129,0.1),transparent_55%)]"
+            className="bg-slate-50 border-slate-300"
           >
             <TechInterests />
           </SectionCard>
@@ -98,9 +97,7 @@ export default function Home() {
 
         <section id="dev-reflection" className="scroll-my-16">
           <SectionCard
-            className="bg-gradient-to-br from-amber-500/10 via-orange-500/10 to-rose-500/10 border-amber-500/20"
-            glowA="bg-[radial-gradient(circle_at_25%_25%,rgba(251,191,36,0.12),transparent_55%)]"
-            glowB="bg-[radial-gradient(circle_at_75%_75%,rgba(244,63,94,0.12),transparent_55%)]"
+            className="bg-amber-100/70 border-amber-300"
           >
             <DevReflectionList />
           </SectionCard>
@@ -110,9 +107,7 @@ export default function Home() {
 
         <section id="poem-articles" className="scroll-my-16">
           <SectionCard
-            className="bg-gradient-to-br from-rose-500/10 via-orange-500/10 to-amber-500/10 border-rose-500/20"
-            glowA="bg-[radial-gradient(circle_at_20%_30%,rgba(244,63,94,0.12),transparent_55%)]"
-            glowB="bg-[radial-gradient(circle_at_80%_70%,rgba(251,146,60,0.12),transparent_55%)]"
+            className="bg-orange-100/70 border-orange-300"
           >
             {/* ここに最新の記事 */}
             <ManualArticleList />
@@ -123,9 +118,7 @@ export default function Home() {
 
         <section id="tech-articles" className="scroll-my-16">
           <SectionCard
-            className="bg-gradient-to-br from-indigo-500/10 via-violet-500/10 to-rose-500/10 border-indigo-500/20"
-            glowA="bg-[radial-gradient(circle_at_30%_20%,rgba(129,140,248,0.12),transparent_55%)]"
-            glowB="bg-[radial-gradient(circle_at_70%_80%,rgba(251,113,133,0.12),transparent_55%)]"
+            className="bg-sky-100/70 border-sky-300"
           >
             {/* ここに最新の記事 */}
             <div className="md:hidden">
@@ -141,9 +134,7 @@ export default function Home() {
 
         <section id="products" className="scroll-my-16">
           <SectionCard
-            className="bg-gradient-to-br from-emerald-500/10 via-teal-500/10 to-amber-500/10 border-emerald-500/20"
-            glowA="bg-[radial-gradient(circle_at_25%_25%,rgba(16,185,129,0.12),transparent_55%)]"
-            glowB="bg-[radial-gradient(circle_at_75%_75%,rgba(251,191,36,0.12),transparent_55%)]"
+            className="bg-emerald-100/70 border-emerald-300"
           >
             {/* ここに最新にリポジトリ */}
             <div className="md:hidden">

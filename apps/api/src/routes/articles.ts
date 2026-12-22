@@ -37,6 +37,15 @@ const articles = new Hono<{ Bindings: Bindings }>().get(
         zennService.getUserScraps(zenn_username),
       ]);
 
+      // 一部だけ失敗しても取得できた分は返し、失敗した取得元をmetaで伝える
+      const failedSources = Object.entries({
+        qiita: qiitaArticles,
+        zenn_articles: zennArticles,
+        zenn_scraps: zennScraps,
+      })
+        .filter(([, result]) => result.status === "rejected")
+        .map(([source]) => source);
+
       // 統合フォーマットに変換
       const unifiedArticles: UnifiedArticle[] = [];
 
@@ -90,6 +99,7 @@ const articles = new Hono<{ Bindings: Bindings }>().get(
       return c.json({
         articles: unifiedArticles.slice(0, limit),
         meta: {
+          failed_sources: failedSources,
           qiita_count: qiitaArticles.status === "fulfilled" ? qiitaArticles.value.length : 0,
           zenn_articles_count:
             zennArticles.status === "fulfilled" ? zennArticles.value.length : 0,

@@ -18,7 +18,7 @@ export default function CommonArticleCard({
   article: CommonArticleItem;
 }) {
   return (
-    <Card className="flex flex-col h-full p-2 bg-white border rounded-lg shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden">
+    <Card className="flex flex-col h-full p-2 bg-white border-2 border-foreground/25 rounded-lg hover:border-foreground/50 transition-colors duration-150 overflow-hidden">
       <CardHeader>
         <CardTitle className="text-base sm:text-sm">
           <a
@@ -44,7 +44,7 @@ export default function CommonArticleCard({
       </CardHeader>
 
       <CardContent className="flex-grow space-x-4 space-y-4">
-        <div className="flex flex-nowrap items-center gap-3 text-sm text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm whitespace-nowrap text-muted-foreground">
           <div className="text-xs text-muted-foreground">
             {article.article_type}
           </div>

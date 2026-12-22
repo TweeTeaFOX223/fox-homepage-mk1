@@ -4,6 +4,7 @@
     "name": "World Dev Info Meta Searcher（WDIMS）",
     "description": "世界の開発技術＋αの情報収集に有用と思われる検索結果URLのリストを表示する軽量メタ検索エンジン。 ",
     "appUrl": "https://github.com/TweeTeaFOX223/world-dev-info-metasearcher",
+    "demoUrl": "https://tweeteafox223.github.io/world-dev-info-metasearcher/",
     "displayOrder": 1,
     "imageUrls": [
       "/apps_images/WDIMS/ScreenShot.png",
@@ -66,6 +67,7 @@
     "name": "Directory Structure Generator（DSG）",
     "description": "時間割を入力して学校の授業用フォルダの構造を作成するツール＆指定した範囲の数で連番フォルダ作るだけのツール。",
     "appUrl": "https://github.com/TweeTeaFOX223/directory-structure-generator",
+    "demoUrl": "https://tweeteafox223.github.io/directory-structure-generator/",
     "displayOrder": 4,
     "imageUrls": [
       "/apps_images/DSG/スクリーンショット2.png",
@@ -93,6 +95,7 @@
     "name": "Mini CSV Analyzer on Client",
     "description": "ブラウザ上でCSVのデータ分析を行うアプリ。「danfojs@1.1.2」の試用。開発者ツールのコンソールからデータ操作可能。",
     "appUrl": "https://github.com/TweeTeaFOX223/mini-csv-analyzer-on-client",
+    "demoUrl": "https://tweeteafox223.github.io/mini-csv-analyzer-on-client/",
     "displayOrder": 6,
     "imageUrls": [
       "/apps_images/mini-csv-analyzer-on-client/スクリーンショット1.png",
@@ -106,6 +109,7 @@
     "name": "cy-experiment-graph-editor",
     "description": "Cytoscape.jsを利用したグラフの実験的エディタ。ノード/エッジの新規作成と編集、各要素のプロパティ編集等が可能。",
     "appUrl": "https://github.com/TweeTeaFOX223/cy-experiment-graph-editor",
+    "demoUrl": "https://tweeteafox223.github.io/cy-experiment-graph-editor/",
     "displayOrder": 7,
     "imageUrls": [
       "/apps_images/cy-experiment-graph-editor/スクリーンショット.png"

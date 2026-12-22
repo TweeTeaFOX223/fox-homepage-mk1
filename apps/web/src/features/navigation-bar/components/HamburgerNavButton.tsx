@@ -79,10 +79,13 @@ export default function HamburgerNavButton({ config }: HamburgerNavProps) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="p-2 rounded-lg hover:bg-white/25 transition-all duration-300">
-        <Menu className="w-6 h-6 text-white drop-shadow-md" />
+      <DropdownMenuTrigger
+        aria-label="メニュー"
+        className="p-1.5 rounded-lg hover:bg-white/50 transition-colors duration-150"
+      >
+        <Menu className="w-8 h-8 text-orange-950" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-56 bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200 shadow-xl">
+      <DropdownMenuContent className="w-max bg-white border-2 border-orange-950 shadow-none">
         {config.navBarItem.map((item: NavBarItem) => {
           const Icon = iconMap[item.iconName];
 
@@ -95,21 +98,21 @@ export default function HamburgerNavButton({ config }: HamburgerNavProps) {
             ? sectionId !== null && sectionId === activeSection
             : pathname === item.href;
           const activeClass = isActive
-            ? "bg-emerald-200/60 text-emerald-900 underline decoration-emerald-600 underline-offset-4"
-            : "text-emerald-900";
+            ? "bg-amber-200 text-orange-950 underline decoration-orange-600 underline-offset-4"
+            : "text-orange-950";
 
           return (
             <DropdownMenuItem
               key={item.href}
-              className={`focus:bg-emerald-100 hover:bg-emerald-100 ${activeClass}`}
+              className={`focus:bg-amber-100 focus:text-orange-950 hover:bg-amber-100 ${activeClass}`}
             >
               {shouldUseAnchor ? (
                 <a
                   href={href}
                   className="flex items-center w-full py-2 px-1 rounded-md transition-colors duration-200"
                 >
-                 <Icon className="w-5 h-5 mr-3 text-emerald-600" />
-                  <span className="font-bold">
+                 <Icon className="w-6 h-6 mr-2 text-orange-700" />
+                  <span className="font-bold text-lg leading-tight">
                     {item.name}
                   </span>
                 </a>
@@ -118,8 +121,8 @@ export default function HamburgerNavButton({ config }: HamburgerNavProps) {
                   href={href}
                   className="flex items-center w-full py-2 px-1 rounded-md transition-colors duration-200"
                 >
-                  <Icon className="w-5 h-5 mr-3 text-emerald-600" />
-                  <span className="font-bold">
+                  <Icon className="w-6 h-6 mr-2 text-orange-700" />
+                  <span className="font-bold text-lg leading-tight">
                     {item.name}
                   </span>
                 </Link>

@@ -1,7 +1,7 @@
 // Backend層を経由したGitHubリポジトリ取得API
 import { createApiClient, getApiEnv } from "@/lib/api-client";
 import type { GitHubRepository } from "@my-portfolio/shared/types/github";
-import { unstable_cache } from "next/cache";
+import { cachedList } from "@/lib/cached-list";
 
 /**
  * GitHubリポジトリ一覧を取得（内部関数）
@@ -10,44 +10,27 @@ const getGitHubRepositoriesInternal = async (
   username: string,
   perPage?: number
 ): Promise<GitHubRepository[]> => {
+  const client = createApiClient(getApiEnv());
 
-  // ビルド時はダミーデータを返す（INTERNAL_API_KEYがない = ビルド時）
-  if (!process.env.INTERNAL_API_KEY) {
-    return [];
+  const res = await client.github.repositories[":username"].$get({
+    param: { username },
+    query: perPage ? { per_page: perPage.toString() } : {},
+  });
+
+  if (!res.ok) {
+    throw new Error(`GitHub API error: ${res.status}`);
   }
 
-  const env = getApiEnv();
-  const client = createApiClient(env);
-
-  try {
-    const res = await client.github.repositories[":username"].$get({
-      param: { username },
-      query: perPage ? { per_page: perPage.toString() } : {},
-    });
-
-
-    if (!res.ok) {
-      throw new Error(`GitHub API error: ${res.status}`);
-    }
-
-    const data = await res.json();
-    return data.repositories;
-  } catch (error) {
-    console.error("[getGitHubRepositoriesInternal] Error fetching GitHub repositories:", error);
-    // エラー時も空配列を返してビルドを継続
-    return [];
-  }
+  const data = await res.json();
+  return data.repositories;
 };
 
 /**
  * GitHubリポジトリ一覧を取得
  * ISRで1時間キャッシュ
  */
-export const getGitHubRepositories = unstable_cache(
+export const getGitHubRepositories = cachedList(
   getGitHubRepositoriesInternal,
-  ["github-repositories"],
-  {
-    revalidate: 3600, // 1時間
-    tags: ["repositories"],
-  }
+  "github-repositories",
+  "repositories"
 );

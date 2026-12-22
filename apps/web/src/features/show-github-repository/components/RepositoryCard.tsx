@@ -18,10 +18,10 @@ export const RepositoryCard = ({ repo }: { repo: RepoCardItem }) => {
 
   return (
     <Card
-      className={`flex flex-col h-full p-2 border rounded-lg shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden ${
+      className={`flex flex-col h-full p-2 border-2 rounded-lg transition-colors duration-150 overflow-hidden ${
         isFork
-          ? "bg-orange-50/50 border-orange-200/60"
-          : "bg-white"
+          ? "bg-orange-50 border-orange-300 hover:border-orange-500"
+          : "bg-white border-foreground/25 hover:border-foreground/50"
       }`}
     >
       <CardHeader>
@@ -48,7 +48,7 @@ export const RepositoryCard = ({ repo }: { repo: RepoCardItem }) => {
       <CardContent className="flex-grow space-y-3">
         <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
           {repo.language && (
-            <span className="px-2 py-0.5 text-xs font-bold rounded bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-pink-500/20 text-foreground border border-purple-300/30">
+            <span className="px-2 py-0.5 text-xs font-bold rounded bg-emerald-50 text-foreground border border-emerald-300">
               {repo.language}
             </span>
           )}

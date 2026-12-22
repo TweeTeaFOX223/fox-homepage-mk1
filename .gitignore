@@ -22,3 +22,7 @@ yarn-error.log*
 
 # Turborepo
 .turbo/
+
+# TypeScript・Next.jsの自動生成ファイル
+*.tsbuildinfo
+next-env.d.ts

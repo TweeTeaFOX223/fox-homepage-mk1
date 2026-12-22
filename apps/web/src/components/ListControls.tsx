@@ -9,48 +9,52 @@ export type SortOrder = "desc" | "asc";
 export type ViewMode = "grid" | "list";
 
 interface ListControlsProps {
-  onSortFieldChange: (field: SortField) => void;
+  /** 作成日/最終更新日の切り替え。省略すると表示しない */
+  sortFieldControl?: {
+    value: SortField;
+    onChange: (field: SortField) => void;
+  };
   onSortOrderChange: (order: SortOrder) => void;
   onViewModeChange: (mode: ViewMode) => void;
-  sortField: SortField;
   sortOrder: SortOrder;
   viewMode: ViewMode;
 }
 
 export default function ListControls({
-  onSortFieldChange,
+  sortFieldControl,
   onSortOrderChange,
   onViewModeChange,
-  sortField,
   sortOrder,
   viewMode,
 }: ListControlsProps) {
   return (
-    <div className="flex flex-col gap-4 p-4 mb-4 bg-gradient-to-r from-foreground/5 to-transparent border-2 border-foreground/10 rounded-lg md:flex-row md:flex-wrap md:items-center">
+    <div className="flex flex-col gap-4 p-4 mb-4 bg-white border-2 border-foreground/15 rounded-lg md:flex-row md:flex-wrap md:items-center">
       {/* ソートフィールド選択 */}
-      <div className="flex items-center gap-2">
-        <span className="text-sm font-semibold text-muted-foreground">
-          並び替え:
-        </span>
-        <div className="flex gap-1">
-          <Button
-            variant={sortField === "created" ? "default" : "outline"}
-            size="sm"
-            onClick={() => onSortFieldChange("created")}
-            className="text-xs"
-          >
-            作成日
-          </Button>
-          <Button
-            variant={sortField === "updated" ? "default" : "outline"}
-            size="sm"
-            onClick={() => onSortFieldChange("updated")}
-            className="text-xs"
-          >
-            最終更新日
-          </Button>
+      {sortFieldControl && (
+        <div className="flex items-center gap-2">
+          <span className="text-sm font-semibold text-muted-foreground">
+            並び替え:
+          </span>
+          <div className="flex gap-1">
+            <Button
+              variant={sortFieldControl.value === "created" ? "default" : "outline"}
+              size="sm"
+              onClick={() => sortFieldControl.onChange("created")}
+              className="text-xs"
+            >
+              作成日
+            </Button>
+            <Button
+              variant={sortFieldControl.value === "updated" ? "default" : "outline"}
+              size="sm"
+              onClick={() => sortFieldControl.onChange("updated")}
+              className="text-xs"
+            >
+              最終更新日
+            </Button>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* ソート順序選択 */}
       <div className="flex items-center gap-2">

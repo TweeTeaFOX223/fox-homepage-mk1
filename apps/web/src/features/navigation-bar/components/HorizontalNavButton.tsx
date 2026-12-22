@@ -18,6 +18,13 @@ interface HorizontalNavBarProps {
   config: NavBarItemConfig;
 }
 
+// 全項目が横に収まる一番大きい文字を、画面幅ごとに指定している(スクロールバーの幅も見込む)。
+// 項目を増やすときや名前を長くするときは、640px・768px・900px・1024px・1280pxで隠れないか確認する
+const itemClass =
+  "group relative flex items-center gap-[0.25em] rounded-lg font-bold text-orange-950 transition-colors duration-150 px-[5px] md:px-1 min-[900px]:px-[7px] lg:px-[9px] xl:px-3 py-2 text-[11px] min-[700px]:text-xs min-[900px]:text-sm lg:text-base xl:text-xl leading-tight";
+// 768px未満は文字の大きさを優先し、アイコンを省く
+const iconClass = "hidden md:block w-[1.1em] h-[1.1em] flex-shrink-0";
+
 export default function HorizontalNavButton({ config }: HorizontalNavBarProps) {
   const pathname = usePathname();
   const isHome = pathname === "/";
@@ -150,7 +157,7 @@ export default function HorizontalNavButton({ config }: HorizontalNavBarProps) {
         ref={scrollRef}
         className="nav-scroll flex items-center space-x-1 lg:space-x-2 overflow-x-auto whitespace-nowrap w-full min-w-0"
       >
-        <div className="inline-flex items-center space-x-1 lg:space-x-2 w-max">
+        <div className="inline-flex items-center space-x-0.5 lg:space-x-1 xl:space-x-2 w-max">
           {config.navBarItem.map((item: NavBarItem) => {
           const Icon = iconMap[item.iconName];
           const href = isHome && item.href.startsWith("/#")
@@ -162,8 +169,8 @@ export default function HorizontalNavButton({ config }: HorizontalNavBarProps) {
             ? sectionId !== null && sectionId === activeSection
             : pathname === item.href;
           const activeClass = isActive
-            ? "text-amber-100 underline decoration-2 decoration-amber-200 underline-offset-4 bg-white/20"
-            : "text-white";
+            ? "underline decoration-2 decoration-orange-600 underline-offset-4 bg-white"
+            : "hover:bg-white/50";
 
           return shouldUseAnchor ? (
             <a
@@ -178,10 +185,10 @@ export default function HorizontalNavButton({ config }: HorizontalNavBarProps) {
                   event.stopPropagation();
                 }
               }}
-              className={`group relative flex items-center gap-1.5 px-2 lg:px-3 py-2 rounded-lg font-bold text-sm lg:text-sm ${activeClass} drop-shadow-[0_2px_0_rgba(0,0,0,0.45)] transition-all duration-300 hover:bg-white/30 hover:shadow-lg hover:-translate-y-0.5`}
+              className={`${itemClass} ${activeClass}`}
             >
-              <Icon className="w-3.5 h-3.5 lg:w-4 lg:h-4 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
-              <span className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)] whitespace-nowrap">
+              <Icon className={iconClass} />
+              <span className="whitespace-nowrap">
                 {item.name}
               </span>
             </a>
@@ -198,10 +205,10 @@ export default function HorizontalNavButton({ config }: HorizontalNavBarProps) {
                   event.stopPropagation();
                 }
               }}
-              className={`group relative flex items-center gap-1.5 px-2 lg:px-3 py-2 rounded-lg font-bold text-sm lg:text-sm ${activeClass} drop-shadow-[0_2px_0_rgba(0,0,0,0.45)] transition-all duration-300 hover:bg-white/30 hover:shadow-lg hover:-translate-y-0.5`}
+              className={`${itemClass} ${activeClass}`}
             >
-              <Icon className="w-3.5 h-3.5 lg:w-4 lg:h-4 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
-              <span className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)] whitespace-nowrap">
+              <Icon className={iconClass} />
+              <span className="whitespace-nowrap">
                 {item.name}
               </span>
             </Link>

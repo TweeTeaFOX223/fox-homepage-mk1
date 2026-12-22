@@ -8,10 +8,6 @@
   // Web WorkerからはService Bindingで呼び出すので影響なし
   "workers_dev": false,
   "preview_urls": false,
-  "vars": {
-    // 開発用の環境変数(実際の値は.dev.varsに記載)
-    "NODE_ENV": "development"
-  },
   "observability": {
     "enabled": true,
     "head_sampling_rate": 1,
@@ -22,7 +18,7 @@
       "invocation_logs": true
     }
   }
-  // 本番用の環境変数はCloudflareダッシュボードで設定
+  // 環境変数は、開発用は.dev.vars、本番用はCloudflareダッシュボードで設定
   // GITHUB_TOKEN (Secret)
   // QIITA_TOKEN (Secret)
   // INTERNAL_API_KEY (Secret)

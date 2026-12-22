@@ -6,7 +6,7 @@ export const devReflections: DevReflectionItem[] = [
     title: "開発活動/他作業等における方針",
     description:
       "IT関連の開発/コーディング、他一般作業、SNS/ブログ運用に関する方針の個人的メモです。",
-    imageUrl: "/poem/compass.png",
+    imageUrl: "/poem/compass.webp",
     updated_at: "2025-02-24",
   },
   {
@@ -14,7 +14,7 @@ export const devReflections: DevReflectionItem[] = [
     title: "開発物振り返り(GitHubのREADME)",
     description:
       "個人開発物については、リポジトリのREADMEに簡単な振り返りが書いてあります。",
-    imageUrl: "/ogp/OGP2.png",
+    imageUrl: "/poem/homepage.webp",
     updated_at: "2025-02-28",
   },
 ];
