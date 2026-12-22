@@ -1,64 +1,48 @@
 // Backend層を経由した記事取得API
 import { createApiClient, getApiEnv } from "@/lib/api-client";
 import type { UnifiedArticle } from "@my-portfolio/shared/types/article";
-import { unstable_cache } from "next/cache";
+import { cachedList, PartialListError } from "@/lib/cached-list";
 
 /**
- * Qiita + Zenn + Scrapsの統合記事一覧を取得（キャッシュ付き）
+ * Qiita + Zenn + Scrapsの統合記事一覧を取得（内部関数）
  */
 const getUnifiedArticlesInternal = async (
   zennUsername: string,
   limit?: number
 ): Promise<UnifiedArticle[]> => {
+  const client = createApiClient(getApiEnv());
 
-  // ビルド時はダミーデータを返す（INTERNAL_API_KEYがない = ビルド時）
-  if (!process.env.INTERNAL_API_KEY) {
-    return [];
+  const res = await client.articles.unified.$get({
+    query: {
+      zenn_username: zennUsername,
+      limit: limit?.toString(),
+    },
+  });
+
+  if (!res.ok) {
+    throw new Error(`API error: ${res.status} - ${await res.text()}`);
   }
 
-  const env = getApiEnv();
-  const client = createApiClient(env);
-
-  try {
-    const res = await client.articles.unified.$get({
-      query: {
-        zenn_username: zennUsername,
-        limit: limit?.toString(),
-      },
-    });
-
-
-    if (!res.ok) {
-      const errorText = await res.text();
-      console.error('[getUnifiedArticlesInternal] API error response:', errorText);
-      throw new Error(`API error: ${res.status} - ${errorText}`);
-    }
-
-    const data = await res.json();
-    return data.articles;
-  } catch (error) {
-    console.error("[getUnifiedArticlesInternal] Error fetching unified articles:", error);
-    console.error("[getUnifiedArticlesInternal] Error details:", {
-      name: error instanceof Error ? error.name : 'Unknown',
-      message: error instanceof Error ? error.message : String(error),
-      stack: error instanceof Error ? error.stack : undefined,
-    });
-    // エラー時も空配列を返してビルドを継続
-    return [];
+  const { articles, meta } = await res.json();
+  // APIとWebは別々にデプロイされるため、古いAPIの応答(metaに項目がない)も受け付ける
+  const failedSources = meta?.failed_sources ?? [];
+  if (failedSources.length > 0) {
+    throw new PartialListError(
+      `取得に失敗した記事: ${failedSources.join(", ")}`,
+      articles
+    );
   }
+  return articles;
 };
 
 /**
  * Qiita + Zenn + Scrapsの統合記事一覧を取得
  * ISRで1時間キャッシュ
  */
-export const getUnifiedArticles = unstable_cache(
+export const getUnifiedArticles = cachedList(
   getUnifiedArticlesInternal,
-  ["unified-articles"],
-  {
-    revalidate: 3600, // 1時間
-    tags: ["articles"],
-  }
+  "unified-articles",
+  "articles"
 );
 
 /**

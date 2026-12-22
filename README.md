@@ -332,15 +332,17 @@ Error: Failed to collect page data for /
   input: 'undefined'
 ```
 
-**解決策** (`apps/web/src/features/*/api/*.ts` と `apps/web/src/lib/api-client.ts` で実装済み):
+**解決策** (`apps/web/src/lib/cached-list.ts` と `apps/web/src/lib/api-client.ts` で実装済み):
 
 1. **API呼び出し前の条件分岐**:
 ```typescript
-// ビルド時はダミーデータを返す（INTERNAL_API_KEYがない = ビルド時）
-if (!process.env.INTERNAL_API_KEY) {
-  console.log('Build time: Returning empty array');
-  return [];
+// cached-list.ts
+// ビルド時（INTERNAL_API_KEYがない）はAPIを呼ばず、空の一覧を返す
+if (process.env.INTERNAL_API_KEY) {
+  // ... キャッシュ付きでAPIを呼び出す
 }
+await requestEarlyRetry(); // 5分後に取得し直す
+return [];
 ```
 
 2. **ダミークライアントの返却**:
@@ -367,6 +369,7 @@ export const NEXT_PUBLIC_BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https:/
 - **ローカルビルド時**: 空のデータでビルドが成功し、静的HTMLが生成される（ダミークライアントは実際には呼ばれない）
 - **本番環境**: `INTERNAL_API_KEY` が設定されているため、正常にAPIを呼び出す
 - **ISR**: デプロイ後、初回アクセス時に実データを取得してキャッシュ（`revalidate: 3600`）
+- **取得に失敗したとき**: 前回の一覧があればそれを表示し続け、なければ取得できた分だけを表示して5分後に取得し直す
 
 ## 🛠️ ローカル開発
 
