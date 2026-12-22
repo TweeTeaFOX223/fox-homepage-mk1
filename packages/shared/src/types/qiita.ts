@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 
 // QiitaのAPIから取得できるユーザーの記事データのタイプ
 // https://qiita.com/api/v2/docs#%E6%8A%95%E7%A8%BF
@@ -11,7 +11,7 @@ export const QiitaTagSchema = z.object({
 // Qiita記事のスキーマ
 export const QiitaArticleSchema = z.object({
   id: z.string(),
-  url: z.string().url(),
+  url: z.url(),
   title: z.string().min(1),
   tags: z.array(QiitaTagSchema),
   private: z.boolean().optional(), // 限定共有記事かどうか
@@ -21,7 +21,7 @@ export const QiitaArticleSchema = z.object({
   user: z
     .object({
       id: z.string(),
-      profile_image_url: z.string().url().optional(),
+      profile_image_url: z.url().optional(),
     })
     .optional(),
 });

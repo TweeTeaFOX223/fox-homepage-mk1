@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { zValidator } from "@hono/zod-validator";
-import { z } from "zod";
+import * as z from "zod";
 import { QiitaService } from "../services/qiita-service";
 import { ZennService } from "../services/zenn-service";
 import type { UnifiedArticle } from "@my-portfolio/shared/types/article";

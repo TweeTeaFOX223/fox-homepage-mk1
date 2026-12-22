@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 
 // タグのスキーマ
 export const ArticleTagSchema = z.object({
@@ -7,7 +7,7 @@ export const ArticleTagSchema = z.object({
 
 // 統合記事型(Qiita/Zenn/Scrap共通フォーマット)
 export const UnifiedArticleSchema = z.object({
-  url: z.string().url(),
+  url: z.url(),
   title: z.string().min(1),
   article_type: z.enum(["Qiita記事", "Zenn記事", "Zennスクラップ"]),
   tags: z.array(ArticleTagSchema).nullable(), // Zennの記事APIにトピック(タグ)を取得する機能ないのでnull可
