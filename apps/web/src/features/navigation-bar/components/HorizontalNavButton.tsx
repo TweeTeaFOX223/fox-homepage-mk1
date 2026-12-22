@@ -162,8 +162,8 @@ export default function HorizontalNavButton({ config }: HorizontalNavBarProps) {
             ? sectionId !== null && sectionId === activeSection
             : pathname === item.href;
           const activeClass = isActive
-            ? "text-amber-100 underline decoration-2 decoration-amber-200 underline-offset-4 bg-white/20"
-            : "text-white";
+            ? "underline decoration-2 decoration-orange-600 underline-offset-4 bg-white"
+            : "hover:bg-white/50";
 
           return shouldUseAnchor ? (
             <a
@@ -178,7 +178,7 @@ export default function HorizontalNavButton({ config }: HorizontalNavBarProps) {
                   event.stopPropagation();
                 }
               }}
-              className={`group relative flex items-center gap-1.5 px-2 lg:px-3 py-2 rounded-lg font-bold text-sm lg:text-sm ${activeClass} transition-colors duration-150 hover:bg-white/20`}
+              className={`group relative flex items-center gap-1.5 px-2 lg:px-3 py-2 rounded-lg font-bold text-sm lg:text-sm text-orange-950 ${activeClass} transition-colors duration-150`}
             >
               <Icon className="w-3.5 h-3.5 lg:w-4 lg:h-4 flex-shrink-0" />
               <span className="whitespace-nowrap">
@@ -198,7 +198,7 @@ export default function HorizontalNavButton({ config }: HorizontalNavBarProps) {
                   event.stopPropagation();
                 }
               }}
-              className={`group relative flex items-center gap-1.5 px-2 lg:px-3 py-2 rounded-lg font-bold text-sm lg:text-sm ${activeClass} transition-colors duration-150 hover:bg-white/20`}
+              className={`group relative flex items-center gap-1.5 px-2 lg:px-3 py-2 rounded-lg font-bold text-sm lg:text-sm text-orange-950 ${activeClass} transition-colors duration-150`}
             >
               <Icon className="w-3.5 h-3.5 lg:w-4 lg:h-4 flex-shrink-0" />
               <span className="whitespace-nowrap">
