@@ -81,11 +81,11 @@ export default function HamburgerNavButton({ config }: HamburgerNavProps) {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="メニュー"
-        className="p-2.5 rounded-lg hover:bg-white/50 transition-colors duration-150"
+        className="p-1.5 rounded-lg hover:bg-white/50 transition-colors duration-150"
       >
-        <Menu className="w-6 h-6 text-orange-950" />
+        <Menu className="w-8 h-8 text-orange-950" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-56 bg-white border-2 border-orange-950 shadow-none">
+      <DropdownMenuContent className="w-max bg-white border-2 border-orange-950 shadow-none">
         {config.navBarItem.map((item: NavBarItem) => {
           const Icon = iconMap[item.iconName];
 
@@ -111,8 +111,8 @@ export default function HamburgerNavButton({ config }: HamburgerNavProps) {
                   href={href}
                   className="flex items-center w-full py-2 px-1 rounded-md transition-colors duration-200"
                 >
-                 <Icon className="w-5 h-5 mr-3 text-orange-700" />
-                  <span className="font-bold">
+                 <Icon className="w-6 h-6 mr-2 text-orange-700" />
+                  <span className="font-bold text-lg leading-tight">
                     {item.name}
                   </span>
                 </a>
@@ -121,8 +121,8 @@ export default function HamburgerNavButton({ config }: HamburgerNavProps) {
                   href={href}
                   className="flex items-center w-full py-2 px-1 rounded-md transition-colors duration-200"
                 >
-                  <Icon className="w-5 h-5 mr-3 text-orange-700" />
-                  <span className="font-bold">
+                  <Icon className="w-6 h-6 mr-2 text-orange-700" />
+                  <span className="font-bold text-lg leading-tight">
                     {item.name}
                   </span>
                 </Link>

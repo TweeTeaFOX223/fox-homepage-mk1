@@ -11,7 +11,7 @@ import HorizontalNavButton from "./HorizontalNavButton";
 // 縁は文字の外側に1.5pxだけ見える(paint-orderで縁を先に描き、文字を上に重ねる)。
 // 上下左右のpaddingは、字の位置のずれと末尾の字間の分だけ差を付けて中央に揃えている
 const logoClass =
-  "pl-3 pr-2.5 pt-0.5 pb-1.5 text-[22px] leading-7 font-black tracking-[0.08em] whitespace-nowrap text-white [-webkit-text-stroke:3px_#431407] [paint-order:stroke_fill] bg-[#ff8a2b] border-2 border-orange-950 rounded-sm hover:bg-[#ff9f50] transition-colors duration-150";
+  "pl-3 pr-2.5 pt-0.5 pb-1.5 text-[26px] sm:text-[22px] xl:text-[26px] leading-7 font-black tracking-[0.08em] whitespace-nowrap text-white [-webkit-text-stroke:3px_#431407] [paint-order:stroke_fill] bg-[#ff8a2b] border-2 border-orange-950 rounded-sm hover:bg-[#ff9f50] transition-colors duration-150";
 
 export default function TopNavBar() {
   const pathname = usePathname();
@@ -24,7 +24,7 @@ export default function TopNavBar() {
         <div className="absolute inset-0 bg-[#ffd817]"></div>
         <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-orange-950"></div>
 
-        <div className="relative w-full px-4 py-2 flex items-center gap-3 overflow-x-hidden">
+        <div className="relative w-full px-3 py-1 flex items-center gap-2 overflow-x-hidden">
           <div className="flex items-center shrink-0">
             {isHome ? (
               <a
