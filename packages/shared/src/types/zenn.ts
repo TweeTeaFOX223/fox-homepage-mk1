@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 
 // zennの半公式APIから取得できるユーザーの記事データ
 // https://zenn.dev/h_ymt/articles/5e44b4967f6764#comment-11db82cbe67ca1

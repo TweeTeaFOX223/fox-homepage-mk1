@@ -74,7 +74,7 @@
 | **Hono.js** | 4.x | 軽量・高速なWeb API フレームワーク |
 | **TypeScript** | 5.x | 型安全なコード |
 | **Cloudflare Workers** | - | エッジコンピューティング環境 |
-| **Zod** | 3.x | バリデーション・型推論 |
+| **Zod** | 4.x | バリデーション・型推論 |
 
 #### **Frontend (Web Worker)**
 | 技術 | バージョン | 用途 |

@@ -4,7 +4,7 @@
 // zennの半公式APIから取得できるユーザーの記事データ
 // https://zenn.dev/h_ymt/articles/5e44b4967f6764#comment-11db82cbe67ca1
 
-import { z } from "zod";
+import * as z from "zod";
 
 // ===========================================
 // 基本スキーマ
@@ -49,7 +49,7 @@ export const zennScrapsApiResponseSchema = z.object({
 // ===========================================
 
 export const qiitaArticleItemSchema = z.object({
-  url: z.string().url(),
+  url: z.url(),
   title: z.string().min(1),
   tags: z.array(tagSchema),
   created_at: z.string(),
@@ -63,7 +63,7 @@ export const qiitaApiResponseSchema = z.array(qiitaArticleItemSchema);
 // ===========================================
 
 export const commonArticleItemSchema = z.object({
-  url: z.string().url(),
+  url: z.url(),
   title: z.string().min(1),
   article_type: z.enum(["Qiita記事", "Zenn記事", "Zennスクラップ"]),
   tags: z.array(tagSchema).nullable(), // Zennの記事APIにトピック(タグ)を取得する機能ないのでnull可
