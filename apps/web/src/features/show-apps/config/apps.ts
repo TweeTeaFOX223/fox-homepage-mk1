@@ -11,6 +11,8 @@ export interface AppItem {
   name: string;
   description: string;
   appUrl: string;
+  /** ブラウザで直接使えるアプリのURL */
+  demoUrl?: string;
   displayOrder: number;
   imageUrls: string[];
   deploymentType: DeploymentType;

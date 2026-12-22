@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import type { AppItem } from "../config/apps";
+import AppDemoLink from "./AppDemoLink";
 
 export default function AppCard({ app }: { app: AppItem }) {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -12,13 +14,13 @@ export default function AppCard({ app }: { app: AppItem }) {
 
   return (
     <>
+      <Card className="relative overflow-hidden flex flex-col h-full p-2 bg-white border-2 border-foreground/25 rounded-lg hover:border-foreground/50 transition-colors duration-150">
       <button
         type="button"
         onClick={() => setIsModalOpen(true)}
-        className="block h-full text-left group"
+        className="flex flex-1 flex-col text-left group"
         aria-label={`${app.name}の詳細を開く`}
       >
-      <Card className="relative overflow-hidden flex flex-col h-full p-2 bg-white border-2 border-foreground/25 rounded-lg group-hover:border-foreground/50 transition-colors duration-150">
         {/* アプリ画像 */}
         <div className="relative w-full aspect-video rounded-lg overflow-hidden bg-gray-100 mb-3">
           {activeImage ? (
@@ -70,8 +72,11 @@ export default function AppCard({ app }: { app: AppItem }) {
             </div>
           )}
         </CardContent>
-      </Card>
       </button>
+      {app.demoUrl && (
+        <AppDemoLink name={app.name} href={app.demoUrl} className="m-3 mt-1" />
+      )}
+      </Card>
 
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
@@ -168,16 +173,28 @@ export default function AppCard({ app }: { app: AppItem }) {
                     ))}
                   </div>
                 )}
+                {app.demoUrl && (
+                  <AppDemoLink
+                    name={app.name}
+                    href={app.demoUrl}
+                    className="w-full rounded-lg py-4 text-base"
+                  />
+                )}
                 <a
                   href={app.appUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-col items-center justify-center w-full rounded-lg bg-orange-700 px-5 py-4 text-sm font-bold text-white hover:bg-orange-800 transition-colors"
+                  className={cn(
+                    "inline-flex flex-col items-center justify-center w-full rounded-lg border-2 border-orange-700 px-5 py-4 text-sm font-bold transition-colors",
+                    app.demoUrl
+                      ? "bg-white text-orange-700 hover:bg-orange-50"
+                      : "bg-orange-700 text-white hover:bg-orange-800"
+                  )}
                 >
                   <span className="text-base">
                     アプリ配布先&説明書のサイトを開く
                   </span>
-                  <span className="text-xs font-semibold text-white/90 break-all">
+                  <span className="text-xs font-semibold opacity-90 break-all">
                     {app.appUrl}
                   </span>
                 </a>
