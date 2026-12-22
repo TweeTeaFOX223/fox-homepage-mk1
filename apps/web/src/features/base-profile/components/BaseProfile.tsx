@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Twitter, Github } from "lucide-react";
+import ProfileAvatar from "./ProfileAvatar";
 
 // 文字は幅320pxから改行なしで収まる大きさにしている。
 // 文言を長くするときは、320px・640px・1024px・1280pxの幅ではみ出さないか確認する
@@ -19,9 +18,6 @@ const smallName = "font-bold text-xs sm:text-base xl:text-lg leading-tight";
 const smallId = "text-[10px] min-[360px]:text-[11px] sm:text-xs lg:text-[11px] xl:text-[13px] lg:tracking-tight xl:tracking-normal font-bold leading-tight text-foreground";
 
 export default function BaseProfile() {
-  const avatarSrc = "/icon/my-icon.webp";
-  const [isAvatarLoaded, setIsAvatarLoaded] = useState(false);
-
   return (
     <div className="w-full whitespace-nowrap">
       {/* 1枚のカードとしてまとめる */}
@@ -48,30 +44,11 @@ export default function BaseProfile() {
             <div className="relative grid grid-cols-[minmax(0,1fr)_max-content] sm:grid-cols-2 gap-1.5 sm:gap-2.5 h-full">
               {/* アイコン */}
               <div className="flex items-center justify-center">
-                <div className="relative w-full max-w-60 xl:max-w-64 aspect-square">
-                  <div className="absolute inset-0 bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600 rounded-full blur-2xl opacity-50"></div>
-                  <Avatar
-                    data-loaded={isAvatarLoaded}
-                    className="relative w-full h-full border-4 border-amber-200/70 ring-2 ring-inset ring-amber-400/50 shadow-[0_0_0_rgba(0,0,0,0)] transition-shadow duration-300 hover:shadow-[0_0_96px_rgba(251,191,36,0.85)]"
-                  >
-                    <span className="avatar-load-cover" aria-hidden="true" />
-                    <AvatarImage
-                      src={avatarSrc}
-                      alt="T2フォックスのアイコン"
-                      className="object-cover rounded-full"
-                      onLoad={() => {
-                        setTimeout(() => setIsAvatarLoaded(true), 120);
-                      }}
-                    />
-                    <AvatarFallback className="avatar-fallback-fx bg-amber-400/50">
-                      <span className="sr-only">T2</span>
-                    </AvatarFallback>
-                  </Avatar>
-                </div>
+                <ProfileAvatar />
               </div>
 
               {/* 名前 */}
-              <div className="border-2 border-emerald-500/30 rounded-lg px-1.5 py-2 bg-gradient-to-r from-emerald-50/50 to-teal-50/50 flex flex-col justify-center gap-1.5 sm:gap-2 text-center">
+              <div className="relative border-2 border-emerald-500/30 rounded-lg px-1.5 py-2 bg-gradient-to-r from-emerald-50/50 to-teal-50/50 flex flex-col justify-center gap-1.5 sm:gap-2 text-center">
                 <div>
                   <p className={`${labelText} text-emerald-700`}>正式の名前：</p>
                   <p className={valueText}>ツイーティ・ザ・フォックス</p>
@@ -92,7 +69,7 @@ export default function BaseProfile() {
               </div>
 
               {/* 主な活動内容 - 1列 */}
-              <div className="col-span-2 sm:col-span-1 border-2 border-cyan-500/30 rounded-lg px-1 py-1.5 sm:py-2 bg-gradient-to-r from-cyan-50/50 to-emerald-50/50 text-center">
+              <div className="relative col-span-2 sm:col-span-1 border-2 border-cyan-500/30 rounded-lg px-1 py-1.5 sm:py-2 bg-gradient-to-r from-cyan-50/50 to-emerald-50/50 text-center">
                 <p className={`${labelText} mb-1 text-cyan-700`}>主な活動内容：</p>
                 <ul className={listText}>
                   <li>PC作業効率化ツール開発</li>
@@ -102,7 +79,7 @@ export default function BaseProfile() {
               </div>
 
               {/* 取り扱い可能な技術 - 1列 */}
-              <div className="col-span-2 sm:col-span-1 border-2 border-emerald-500/30 rounded-lg px-1 py-1.5 sm:py-2 bg-gradient-to-r from-emerald-50/50 to-teal-50/50 text-center">
+              <div className="relative col-span-2 sm:col-span-1 border-2 border-emerald-500/30 rounded-lg px-1 py-1.5 sm:py-2 bg-gradient-to-r from-emerald-50/50 to-teal-50/50 text-center">
                 <p className={`${labelText} mb-1 text-emerald-700`}>主な取り扱い技術：</p>
                 <div className={listText}>
                   <p>TypeScript・Python・C#(Unity)</p>
