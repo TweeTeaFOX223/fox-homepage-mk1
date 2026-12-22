@@ -56,7 +56,7 @@ function SectionSeparator() {
 
 export default function Home() {
   return (
-    <main id="top" className="min-h-screen">
+    <main id="top" className="min-h-screen overflow-x-clip">
       <div className="container mx-auto px-4 py-8">
         <h1 className="title-cloud -mt-4 text-4xl lg:text-5xl font-black tracking-wide text-orange-400">
           <span className="title-cloud-text">

@@ -94,7 +94,9 @@ body::before {
 }
 
 /* プロフィールのアイコン。モザイクから鮮明になり、ドットが飛び散ったあと発光が続く */
-.avatar-fx {
+.avatar-stage {
+  position: absolute;
+  inset: 0;
   container-type: inline-size;
 }
 
@@ -139,8 +141,12 @@ body::before {
   pointer-events: none;
 }
 
+.avatar-dot--burst {
+  --burst-unit: max(1cqw, 1.9px);
+}
+
 .avatar-fx[data-phase="done"] .avatar-dot--burst {
-  animation: avatar-dot-burst 1000ms cubic-bezier(0.1, 0.7, 0.3, 1) both;
+  animation: avatar-dot-burst 1400ms cubic-bezier(0.1, 0.7, 0.3, 1) both;
 }
 
 .avatar-dot--twinkle {
@@ -170,14 +176,14 @@ body::before {
 @keyframes avatar-dot-burst {
   0% {
     opacity: 1;
-    transform: translate(calc(var(--x) * 0.55), calc(var(--y) * 0.55));
+    transform: translate(var(--x0), var(--y0));
   }
   70% {
     opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: translate(calc(var(--x) * 1.25), calc(var(--y) * 1.25));
+    transform: translate(var(--x), var(--y));
   }
 }
 

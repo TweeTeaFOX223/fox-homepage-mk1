@@ -29,15 +29,26 @@ const dotStyle = (
     "--delay": `${delay.toFixed(2)}s`,
   }) as CSSProperties;
 
-// 出現時に飛び散るドット
-const BURST_DOTS = Array.from({ length: 40 }, (_, i) =>
-  dotStyle(
-    (i / 40) * Math.PI * 2 + (i % 3) * 0.1,
-    58 + ((i * 17) % 26),
-    [3.7, 5.6, 7.4][i % 3],
-    DOT_COLORS[i % DOT_COLORS.length]
-  )
-);
+// 出現時に飛び散るドット。アイコンの縁(--x0, --y0)から、カードの外(--x, --y)まで飛ぶ。
+// 距離の単位は--burst-unitで、アイコンが小さいスマホでもカードの外に届く長さにしている
+const BURST_DOTS = Array.from({ length: 56 }, (_, i) => {
+  const angle = (i / 56) * Math.PI * 2 + (i % 3) * 0.08;
+  const radius = 85 + ((i * 47) % 116);
+  const distance = (ratio: number) =>
+    `calc(${(ratio * radius).toFixed(1)} * var(--burst-unit))`;
+  return {
+    ...dotStyle(
+      angle,
+      46,
+      [4.5, 6.5, 8.5][i % 3],
+      DOT_COLORS[i % DOT_COLORS.length]
+    ),
+    "--x0": `${(Math.cos(angle) * 46).toFixed(1)}cqw`,
+    "--y0": `${(Math.sin(angle) * 46).toFixed(1)}cqw`,
+    "--x": distance(Math.cos(angle)),
+    "--y": distance(Math.sin(angle)),
+  } as CSSProperties;
+});
 
 // 出現後にまたたくドット。隣の枠と重ならないよう、斜めの四隅に3つずつ置く
 const TWINKLE_DOTS = Array.from({ length: 12 }, (_, i) =>
@@ -113,32 +124,37 @@ export default function ProfileAvatar() {
       data-phase={phase}
       className="avatar-fx relative w-full max-w-60 xl:max-w-64 aspect-square"
     >
-      <div className="avatar-glow" />
-      <div aria-hidden="true">
+      <div className="avatar-stage">
+        <div className="avatar-glow" />
+        <div aria-hidden="true">
+          {TWINKLE_DOTS.map((style, i) => (
+            <span
+              key={i}
+              className="avatar-dot avatar-dot--twinkle"
+              style={style}
+            />
+          ))}
+        </div>
+        <Avatar className="relative w-full h-full border-4 border-amber-200/70 ring-2 ring-inset ring-amber-400/50 shadow-[0_0_0_rgba(0,0,0,0)] transition-shadow duration-300 hover:shadow-[0_0_96px_rgba(251,191,36,0.85)]">
+          {/* 読み込み中は黄色い面、出現中はモザイクとして画像の上に重ねる */}
+          <canvas ref={canvasRef} className="avatar-mosaic" aria-hidden="true" />
+          <AvatarImage
+            src={AVATAR_SRC}
+            alt="T2フォックスのアイコン"
+            className="object-cover rounded-full"
+            onLoad={(event) => reveal(event.currentTarget)}
+          />
+          <AvatarFallback className="avatar-fallback-fx bg-amber-400/50">
+            <span className="sr-only">T2</span>
+          </AvatarFallback>
+        </Avatar>
+      </div>
+      {/* 名前の枠などに隠れないよう、飛び散るドットだけを手前に重ねる */}
+      <div className="avatar-stage z-10 pointer-events-none" aria-hidden="true">
         {BURST_DOTS.map((style, i) => (
           <span key={i} className="avatar-dot avatar-dot--burst" style={style} />
         ))}
-        {TWINKLE_DOTS.map((style, i) => (
-          <span
-            key={i}
-            className="avatar-dot avatar-dot--twinkle"
-            style={style}
-          />
-        ))}
       </div>
-      <Avatar className="relative w-full h-full border-4 border-amber-200/70 ring-2 ring-inset ring-amber-400/50 shadow-[0_0_0_rgba(0,0,0,0)] transition-shadow duration-300 hover:shadow-[0_0_96px_rgba(251,191,36,0.85)]">
-        {/* 読み込み中は黄色い面、出現中はモザイクとして画像の上に重ねる */}
-        <canvas ref={canvasRef} className="avatar-mosaic" aria-hidden="true" />
-        <AvatarImage
-          src={AVATAR_SRC}
-          alt="T2フォックスのアイコン"
-          className="object-cover rounded-full"
-          onLoad={(event) => reveal(event.currentTarget)}
-        />
-        <AvatarFallback className="avatar-fallback-fx bg-amber-400/50">
-          <span className="sr-only">T2</span>
-        </AvatarFallback>
-      </Avatar>
     </div>
   );
 }

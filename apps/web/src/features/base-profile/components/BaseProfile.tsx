@@ -20,10 +20,10 @@ const smallId = "text-[10px] min-[360px]:text-[11px] sm:text-xs lg:text-[11px] x
 export default function BaseProfile() {
   return (
     <div className="w-full whitespace-nowrap">
-      {/* 1枚のカードとしてまとめる */}
-      <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-amber-500/10 via-lime-500/10 to-teal-500/10 border-2 border-amber-500/20">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(252,211,77,0.14),transparent_55%)]"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(45,212,191,0.12),transparent_55%)]"></div>
+      {/* 1枚のカードとしてまとめる。アイコンのドットが外へ飛び出すので、overflow-hiddenにしない */}
+      <div className="relative rounded-xl bg-gradient-to-br from-amber-500/10 via-lime-500/10 to-teal-500/10 border-2 border-amber-500/20">
+        <div className="absolute inset-0 rounded-[inherit] bg-[radial-gradient(circle_at_30%_20%,rgba(252,211,77,0.14),transparent_55%)]"></div>
+        <div className="absolute inset-0 rounded-[inherit] bg-[radial-gradient(circle_at_70%_80%,rgba(45,212,191,0.12),transparent_55%)]"></div>
 
         {/* ヘッダー */}
         <div className="relative px-2 pt-3 pb-2">
@@ -38,9 +38,9 @@ export default function BaseProfile() {
         {/* メイングリッド - 2カラム構造 */}
         <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-1.5 sm:gap-3 p-1 min-[360px]:p-1.5 sm:p-3 pt-0 sm:pt-0">
           {/* 左側カラム */}
-          <div className="relative overflow-hidden rounded-xl border-2 border-emerald-500/20 bg-gradient-to-br from-cyan-500/10 via-blue-500/10 to-purple-500/10 p-1 min-[360px]:p-1.5 sm:p-3">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(120,119,198,0.1),transparent_50%)]"></div>
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(59,130,246,0.1),transparent_50%)]"></div>
+          <div className="relative rounded-xl border-2 border-emerald-500/20 bg-gradient-to-br from-cyan-500/10 via-blue-500/10 to-purple-500/10 p-1 min-[360px]:p-1.5 sm:p-3">
+            <div className="absolute inset-0 rounded-[inherit] bg-[radial-gradient(circle_at_30%_20%,rgba(120,119,198,0.1),transparent_50%)]"></div>
+            <div className="absolute inset-0 rounded-[inherit] bg-[radial-gradient(circle_at_70%_80%,rgba(59,130,246,0.1),transparent_50%)]"></div>
             <div className="relative grid grid-cols-[minmax(0,1fr)_max-content] sm:grid-cols-2 gap-1.5 sm:gap-2.5 h-full">
               {/* アイコン */}
               <div className="flex items-center justify-center">
