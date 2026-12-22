@@ -24,9 +24,9 @@ export const revalidate = 3600;
 
 export default function AppsPage() {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen">
       <div className="container mx-auto px-4 py-8">
-        <div className="w-full space-y-4 p-4">
+        <div className="w-full space-y-4 p-4 rounded-xl border-2 border-emerald-300 bg-background">
           <div className="relative p-6 pb-4">
             <h1 className="text-3xl md:text-4xl font-black text-center text-orange-500/95">
               <span className="block sm:inline">公開中の</span>

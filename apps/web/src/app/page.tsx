@@ -28,33 +28,46 @@ export const metadata = {
 // ISR: 3600秒(1時間)ごとに再生成
 export const revalidate = 3600;
 
+/** 半透明の地色から背景の絵が透けないように敷く下地 */
+function OpaqueBase({ children }: { children: ReactNode }) {
+  return <div className="rounded-xl bg-background">{children}</div>;
+}
+
 type SectionCardProps = {
   children: ReactNode;
   className: string;
 };
 
 function SectionCard({ children, className }: SectionCardProps) {
-  return <div className={`rounded-xl border-2 ${className}`}>{children}</div>;
+  return (
+    <OpaqueBase>
+      <div className={`rounded-xl border-2 ${className}`}>{children}</div>
+    </OpaqueBase>
+  );
 }
 
 function SectionSeparator() {
   return (
     <div className="my-8 md:my-12 lg:my-16">
-      <div className="h-3 w-full rounded-full bg-[repeating-linear-gradient(90deg,rgba(0,0,0,0.25)_0px,rgba(0,0,0,0.25)_22px,transparent_22px,transparent_32px)]" />
+      <div className="h-3 w-full rounded-full bg-[repeating-linear-gradient(90deg,#047857_0px,#047857_22px,transparent_22px,transparent_32px)]" />
     </div>
   );
 }
 
 export default function Home() {
   return (
-    <main id="top" className="min-h-screen bg-background">
+    <main id="top" className="min-h-screen">
       <div className="container mx-auto px-4 py-8">
-        <h1 className="mx-auto w-fit text-4xl md:text-5xl font-black tracking-wide text-orange-400">
-          <span className="block sm:inline">T2フォックス</span>
-          <span className="block sm:inline">のホームページ</span>
+        <h1 className="title-cloud -mt-4 text-4xl lg:text-5xl font-black tracking-wide text-orange-400">
+          <span className="title-cloud-text">
+            <span className="block sm:inline">T2フォックス</span>
+            <span className="block sm:inline">のホームページ</span>
+          </span>
         </h1>
-        <section id="profile" className="mt-8 scroll-my-16">
-          <BaseProfile />
+        <section id="profile" className="mt-4 scroll-my-16">
+          <OpaqueBase>
+            <BaseProfile />
+          </OpaqueBase>
         </section>
 
         <SectionSeparator />

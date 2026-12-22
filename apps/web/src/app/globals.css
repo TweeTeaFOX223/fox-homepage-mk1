@@ -4,6 +4,76 @@
 
 body {
   font-family: Arial, Helvetica, sans-serif;
+  background-color: #c6e9fc;
+}
+
+/* OGP画像に合わせたドット絵の空と草原(1ドット4px)。スクロールしても動かない。
+   background-attachment: fixedはiOSで効かないため、固定した疑似要素に描く */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: url("/bg/grass.svg"), url("/bg/cloud.svg"),
+    url("/bg/cloud.svg"), url("/bg/cloud.svg");
+  background-repeat: repeat-x, no-repeat, no-repeat, no-repeat;
+  background-size: 480px 160px, 240px 64px, 300px 80px, 240px 64px;
+  background-position: 0 100%, left -70px top 16%, right -90px top 34%,
+    left -110px top 62%;
+}
+
+/* トップの題名を載せるドット絵の雲。1ドットは3px、幅1024px以上で4px */
+.title-cloud {
+  --cloud-width: 336px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cloud-width);
+  height: 144px;
+  /* 幅の狭い画面で親要素からはみ出しても中央に置く */
+  margin-inline: calc(50% - var(--cloud-width) / 2);
+  background: url("/bg/title-cloud-narrow.svg") center / 100% 100% no-repeat;
+  text-align: center;
+}
+
+/* Noto Sans JPは行の中で字がやや下に寄るため、その分だけ上げて上下の余白を揃える */
+.title-cloud-text {
+  transform: translateY(-0.07em);
+}
+
+/* 336pxの雲が入らない小さい画面では、雲だけ少し縮める */
+@media (max-width: 351px) {
+  .title-cloud {
+    --cloud-width: 312px;
+    height: 134px;
+  }
+}
+
+@media (min-width: 640px) {
+  .title-cloud {
+    --cloud-width: 600px;
+    height: 108px;
+    background-image: url("/bg/title-cloud-wide.svg");
+  }
+}
+
+@media (min-width: 1024px) {
+  .title-cloud {
+    --cloud-width: 800px;
+    height: 144px;
+  }
+}
+
+/* 背景の草原の手前に続く草地。上端の段差(12px)より下を草と同じ色で塗り、
+   画像より縦に長くなっても途切れないようにする。
+   フッターの高さが172px以上あれば、一番下で背景側の草の縁が隠れて1面に見える */
+.footer-grass {
+  background-image: url("/bg/grass.svg"),
+    linear-gradient(transparent 12px, #a9d05f 12px);
+  background-repeat: repeat-x, no-repeat;
+  background-size: 480px 160px, 100% 100%;
+  background-position: 200px 0, 0 0;
+  min-height: 172px;
 }
 
 @media (min-width: 640px) and (max-width: 1023.98px) {
