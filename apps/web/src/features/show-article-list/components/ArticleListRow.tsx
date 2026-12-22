@@ -11,7 +11,7 @@ export default function ArticleListRow({
       href={article.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center justify-between p-4 bg-white border rounded-lg shadow-sm hover:shadow-md transition-all duration-200 hover:bg-foreground/5"
+      className="flex items-center justify-between p-4 bg-white border-2 border-foreground/25 rounded-lg hover:border-foreground/50 transition-colors duration-150"
     >
       <div className="flex-1 min-w-0 pr-4">
         <h3 className="text-base font-semibold text-foreground hover:underline whitespace-pre-wrap break-words">

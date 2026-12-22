@@ -85,7 +85,7 @@ export default function RepositoryListWithControls({
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-2 p-4 mb-4 bg-gradient-to-r from-foreground/5 to-transparent border-2 border-foreground/10 rounded-lg">
+      <div className="flex flex-wrap items-center gap-2 p-4 mb-4 bg-white border-2 border-foreground/25 rounded-lg">
         <span className="text-sm font-semibold text-muted-foreground">
           リポジトリの種類:
         </span>
@@ -134,7 +134,7 @@ export default function RepositoryListWithControls({
           <div
             role="dialog"
             aria-modal="true"
-            className="relative w-[min(520px,92vw)] max-h-[80vh] overflow-auto rounded-xl bg-background p-6 shadow-2xl border border-foreground/10"
+            className="relative w-[min(520px,92vw)] max-h-[80vh] overflow-auto rounded-xl bg-background p-6 border-2 border-foreground/30"
           >
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-bold">プログラミング言語</h3>
@@ -205,10 +205,9 @@ export default function RepositoryListWithControls({
         </div>
       )}
       <ListControls
-        sortField={sortField}
+        sortFieldControl={{ value: sortField, onChange: setSortField }}
         sortOrder={sortOrder}
         viewMode={viewMode}
-        onSortFieldChange={setSortField}
         onSortOrderChange={setSortOrder}
         onViewModeChange={setViewMode}
       />

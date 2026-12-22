@@ -18,11 +18,9 @@ export default function AppCard({ app }: { app: AppItem }) {
         className="block h-full text-left group"
         aria-label={`${app.name}の詳細を開く`}
       >
-      <Card className="relative overflow-hidden flex flex-col h-full p-2 bg-white border-2 border-foreground/10 rounded-lg shadow-sm hover:shadow-xl hover:border-foreground/30 transition-all duration-300">
-        <div className="absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-100 transition-opacity duration-300 from-cyan-500/5 via-blue-500/5 to-purple-500/5"></div>
-
+      <Card className="relative overflow-hidden flex flex-col h-full p-2 bg-white border-2 border-foreground/25 rounded-lg group-hover:border-foreground/50 transition-colors duration-150">
         {/* アプリ画像 */}
-        <div className="relative w-full aspect-video rounded-lg overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 mb-3">
+        <div className="relative w-full aspect-video rounded-lg overflow-hidden bg-gray-100 mb-3">
           {activeImage ? (
             <img
               src={activeImage}
@@ -38,7 +36,7 @@ export default function AppCard({ app }: { app: AppItem }) {
         </div>
 
         <CardHeader className="relative p-3 pb-2">
-          <CardTitle className="text-lg font-bold text-foreground group-hover:text-cyan-600 transition-colors line-clamp-2">
+          <CardTitle className="text-lg font-bold text-foreground group-hover:text-orange-700 transition-colors line-clamp-2">
             {app.name}
           </CardTitle>
         </CardHeader>
@@ -53,7 +51,7 @@ export default function AppCard({ app }: { app: AppItem }) {
 
           {/* 公開形態 */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2 py-1 text-xs font-semibold rounded-md bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-yellow-500/10 text-foreground border border-orange-500/25">
+            <span className="px-2 py-1 text-xs font-semibold rounded-md bg-orange-50 text-foreground border border-orange-500/25">
               {app.deploymentType}
             </span>
           </div>
@@ -84,14 +82,14 @@ export default function AppCard({ app }: { app: AppItem }) {
           <div
             role="dialog"
             aria-modal="true"
-            className="relative w-[min(960px,92vw)] max-h-[90vh] overflow-auto rounded-2xl bg-background p-6 shadow-2xl border border-foreground/10"
+            className="relative w-[min(960px,92vw)] max-h-[90vh] overflow-auto rounded-xl bg-background p-6 border-2 border-foreground/30"
           >
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-2xl font-bold">{app.name}</h3>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="rounded-full border-2 border-orange-500 bg-orange-50 px-4 py-1.5 text-xs font-bold text-orange-600 shadow-sm hover:bg-orange-100 hover:text-orange-700 transition-colors"
+                className="rounded-md border-2 border-orange-500 bg-orange-50 px-4 py-2 text-sm font-bold text-orange-700 hover:bg-orange-100 hover:text-orange-700 transition-colors"
               >
                 閉じる
               </button>
@@ -99,7 +97,7 @@ export default function AppCard({ app }: { app: AppItem }) {
 
             <div className="grid grid-cols-1 gap-6">
               <div className="space-y-3">
-                <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 group">
+                <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-gray-100 group">
                   {activeImage ? (
                     <img
                       src={activeImage}
@@ -174,7 +172,7 @@ export default function AppCard({ app }: { app: AppItem }) {
                   href={app.appUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-col items-center justify-center w-full rounded-xl bg-orange-500 px-5 py-4 text-sm font-bold text-white shadow-md hover:bg-orange-600 transition-colors"
+                  className="inline-flex flex-col items-center justify-center w-full rounded-lg bg-orange-700 px-5 py-4 text-sm font-bold text-white hover:bg-orange-800 transition-colors"
                 >
                   <span className="text-base">
                     アプリ配布先&説明書のサイトを開く

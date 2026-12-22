@@ -79,10 +79,13 @@ export default function HamburgerNavButton({ config }: HamburgerNavProps) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="p-2 rounded-lg hover:bg-white/25 transition-all duration-300">
-        <Menu className="w-6 h-6 text-white drop-shadow-md" />
+      <DropdownMenuTrigger
+        aria-label="メニュー"
+        className="p-2.5 rounded-lg hover:bg-white/20 transition-colors duration-150"
+      >
+        <Menu className="w-6 h-6 text-white" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-56 bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200 shadow-xl">
+      <DropdownMenuContent className="w-56 bg-white border-2 border-emerald-700 shadow-none">
         {config.navBarItem.map((item: NavBarItem) => {
           const Icon = iconMap[item.iconName];
 

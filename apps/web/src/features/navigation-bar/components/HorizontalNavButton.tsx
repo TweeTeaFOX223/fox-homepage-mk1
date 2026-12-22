@@ -178,10 +178,10 @@ export default function HorizontalNavButton({ config }: HorizontalNavBarProps) {
                   event.stopPropagation();
                 }
               }}
-              className={`group relative flex items-center gap-1.5 px-2 lg:px-3 py-2 rounded-lg font-bold text-sm lg:text-sm ${activeClass} drop-shadow-[0_2px_0_rgba(0,0,0,0.45)] transition-all duration-300 hover:bg-white/30 hover:shadow-lg hover:-translate-y-0.5`}
+              className={`group relative flex items-center gap-1.5 px-2 lg:px-3 py-2 rounded-lg font-bold text-sm lg:text-sm ${activeClass} transition-colors duration-150 hover:bg-white/20`}
             >
-              <Icon className="w-3.5 h-3.5 lg:w-4 lg:h-4 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
-              <span className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)] whitespace-nowrap">
+              <Icon className="w-3.5 h-3.5 lg:w-4 lg:h-4 flex-shrink-0" />
+              <span className="whitespace-nowrap">
                 {item.name}
               </span>
             </a>
@@ -198,10 +198,10 @@ export default function HorizontalNavButton({ config }: HorizontalNavBarProps) {
                   event.stopPropagation();
                 }
               }}
-              className={`group relative flex items-center gap-1.5 px-2 lg:px-3 py-2 rounded-lg font-bold text-sm lg:text-sm ${activeClass} drop-shadow-[0_2px_0_rgba(0,0,0,0.45)] transition-all duration-300 hover:bg-white/30 hover:shadow-lg hover:-translate-y-0.5`}
+              className={`group relative flex items-center gap-1.5 px-2 lg:px-3 py-2 rounded-lg font-bold text-sm lg:text-sm ${activeClass} transition-colors duration-150 hover:bg-white/20`}
             >
-              <Icon className="w-3.5 h-3.5 lg:w-4 lg:h-4 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
-              <span className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)] whitespace-nowrap">
+              <Icon className="w-3.5 h-3.5 lg:w-4 lg:h-4 flex-shrink-0" />
+              <span className="whitespace-nowrap">
                 {item.name}
               </span>
             </Link>

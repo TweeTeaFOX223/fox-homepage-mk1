@@ -51,7 +51,7 @@ export default function AppListWithControls({
 
   return (
     <>
-      <div className="flex flex-col gap-3 p-4 mb-4 bg-gradient-to-r from-foreground/5 to-transparent border-2 border-foreground/10 rounded-lg">
+      <div className="flex flex-col gap-3 p-4 mb-4 bg-white border-2 border-foreground/25 rounded-lg">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm font-semibold text-muted-foreground">
             表示順序:
@@ -117,7 +117,7 @@ export default function AppListWithControls({
           <div
             role="dialog"
             aria-modal="true"
-            className="relative w-[min(520px,92vw)] max-h-[80vh] overflow-auto rounded-xl bg-background p-6 shadow-2xl border border-foreground/10"
+            className="relative w-[min(520px,92vw)] max-h-[80vh] overflow-auto rounded-xl bg-background p-6 border-2 border-foreground/30"
           >
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-bold">アプリの種類</h3>

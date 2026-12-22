@@ -8,7 +8,7 @@ export default function AppListRow({ app }: { app: AppItem }) {
 
   return (
     <a href={app.appUrl} target="_blank" rel="noopener noreferrer">
-      <Card className="flex flex-col gap-2 p-4 bg-white border rounded-lg shadow-sm hover:shadow-md transition-all duration-200">
+      <Card className="flex flex-col gap-2 p-4 bg-white border-2 border-foreground/25 rounded-lg hover:border-foreground/50 transition-colors duration-150">
         <div className="flex items-start gap-4">
           <div className="flex-1 min-w-0">
             <CardHeader className="p-0">
@@ -22,7 +22,7 @@ export default function AppListRow({ app }: { app: AppItem }) {
                 {app.description}
               </p>
               <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                <span className="px-2 py-1 rounded-md bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-yellow-500/10 text-foreground border border-orange-500/25">
+                <span className="px-2 py-1 rounded-md bg-orange-50 text-foreground border border-orange-500/25">
                   {app.deploymentType}
                 </span>
                 {app.tags.map((tag) => (

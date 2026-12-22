@@ -13,9 +13,9 @@ export default function TopNavBar() {
 
   return (
     <>
-      <nav className="sticky top-0 z-50 backdrop-blur-md overflow-x-hidden">
-        <div className="absolute inset-0 bg-emerald-500/95"></div>
-        <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600/60 shadow-sm"></div>
+      <nav className="sticky top-0 z-50 overflow-x-hidden">
+        <div className="absolute inset-0 bg-emerald-700"></div>
+        <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-900"></div>
 
         <div className="relative w-full px-4 py-2 flex items-center gap-3 overflow-x-hidden">
           <div className="flex items-center shrink-0">
@@ -27,14 +27,14 @@ export default function TopNavBar() {
                   window.history.pushState(null, "", "/");
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
-                className="font-black text-xl whitespace-nowrap text-amber-50 bg-orange-500 border-2 border-orange-700 px-3 py-1 rounded-sm shadow-[0_2px_0_rgba(0,0,0,0.35)] hover:scale-105 transition-transform duration-300"
+                className="font-black text-xl whitespace-nowrap text-white bg-orange-600 border-2 border-orange-800 px-3 py-1 rounded-sm hover:bg-orange-700 transition-colors duration-150"
               >
                 T2-FOX
               </a>
             ) : (
               <Link
                 href="/"
-                className="font-black text-xl whitespace-nowrap text-amber-50 bg-orange-500 border-2 border-orange-700 px-3 py-1 rounded-sm shadow-[0_2px_0_rgba(0,0,0,0.35)] hover:scale-105 transition-transform duration-300"
+                className="font-black text-xl whitespace-nowrap text-white bg-orange-600 border-2 border-orange-800 px-3 py-1 rounded-sm hover:bg-orange-700 transition-colors duration-150"
               >
                 T2-FOX
               </Link>

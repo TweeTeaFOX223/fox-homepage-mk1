@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import type { UnifiedArticle } from "@my-portfolio/shared/types/article";
 import CommonArticleCard from "./CommonArticleCard";
 import ArticleListRow from "./ArticleListRow";
-import ListControls, { SortField, SortOrder, ViewMode } from "@/components/ListControls";
+import ListControls, { SortOrder, ViewMode } from "@/components/ListControls";
 
 interface ArticleListWithControlsProps {
   articles: UnifiedArticle[];
@@ -13,15 +13,14 @@ interface ArticleListWithControlsProps {
 export default function ArticleListWithControls({
   articles,
 }: ArticleListWithControlsProps) {
-  const [sortField, setSortField] = useState<SortField>("created");
   const [sortOrder, setSortOrder] = useState<SortOrder>("desc");
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
 
-  // ソートされた記事リスト
+  // 作成日で並べる。公開後に更新した記事が少なく、更新日で並べてもほぼ同じ順になるため
   const sortedArticles = useMemo(() => {
     return [...articles].sort((a, b) => {
-      const dateA = new Date(sortField === "created" ? a.created_at : a.updated_at);
-      const dateB = new Date(sortField === "created" ? b.created_at : b.updated_at);
+      const dateA = new Date(a.created_at);
+      const dateB = new Date(b.created_at);
 
       if (sortOrder === "desc") {
         return dateB.getTime() - dateA.getTime();
@@ -29,15 +28,13 @@ export default function ArticleListWithControls({
         return dateA.getTime() - dateB.getTime();
       }
     });
-  }, [articles, sortField, sortOrder]);
+  }, [articles, sortOrder]);
 
   return (
     <>
       <ListControls
-        sortField={sortField}
         sortOrder={sortOrder}
         viewMode={viewMode}
-        onSortFieldChange={setSortField}
         onSortOrderChange={setSortOrder}
         onViewModeChange={setViewMode}
       />

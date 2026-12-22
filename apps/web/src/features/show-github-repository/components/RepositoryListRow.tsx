@@ -11,7 +11,7 @@ export default function RepositoryListRow({
       href={repo.html_url}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center justify-between p-4 bg-white border rounded-lg shadow-sm hover:shadow-md transition-all duration-200 hover:bg-foreground/5"
+      className="flex items-center justify-between p-4 bg-white border-2 border-foreground/25 rounded-lg hover:border-foreground/50 transition-colors duration-150"
     >
       <div className="flex-1 min-w-0 pr-4">
         <h3 className="text-base font-semibold text-foreground hover:underline truncate">
@@ -22,7 +22,7 @@ export default function RepositoryListRow({
         </p>
         <div className="flex items-center gap-2 mt-2">
           {repo.language && (
-            <span className="px-2 py-0.5 text-xs font-bold rounded bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-pink-500/20 text-foreground border border-purple-300/30">
+            <span className="px-2 py-0.5 text-xs font-bold rounded bg-emerald-50 text-foreground border border-emerald-300">
               {repo.language}
             </span>
           )}
