@@ -1,3 +1,16 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+# 公開から3日(4320分)たっていない版は入れない。乗っ取られた版の多くは数日以内に見つかって消されるため。
+# 急ぎの修正版を入れるときだけ、minimumReleaseAgeExclude に「パッケージ名@版」を書く
+minimumReleaseAge: 4320
+
+overrides:
+  # OpenNextが間接的に使う版にソースコード漏れの脆弱性がある(GHSA-6jpm-p5cq-9q44)
+  "terser@<5.51.3": "^5.51.3"
+
+# 止めたままで動くので、インストール時のスクリプトは実行しない
+ignoredBuiltDependencies:
+  - esbuild
+  - workerd

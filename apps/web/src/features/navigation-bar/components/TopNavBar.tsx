@@ -26,26 +26,22 @@ export default function TopNavBar() {
 
         <div className="relative w-full px-3 py-1 flex items-center gap-2 overflow-x-hidden">
           <div className="flex items-center shrink-0">
-            {isHome ? (
-              <a
-                href="/"
-                onClick={(event) => {
-                  event.preventDefault();
-                  window.history.pushState(null, "", "/");
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                className={logoClass}
-              >
-                T2-FOX
-              </a>
-            ) : (
-              <Link
-                href="/"
-                className={logoClass}
-              >
-                T2-FOX
-              </Link>
-            )}
+            <Link
+              href="/"
+              // トップページでは移動せず、一番上まで滑らかに戻る
+              onClick={
+                isHome
+                  ? (event) => {
+                      event.preventDefault();
+                      window.history.pushState(null, "", "/");
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                  : undefined
+              }
+              className={logoClass}
+            >
+              T2-FOX
+            </Link>
           </div>
 
           <div className="hidden sm:flex flex-1 min-w-0 lg:justify-center">

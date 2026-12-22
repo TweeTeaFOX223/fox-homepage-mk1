@@ -184,7 +184,12 @@
 │       │   └── zenn.ts         # Zenn型定義
 │       └── package.json
 │
+├── docs/
+│   ├── adr/                    # 設計の決定の記録（ADR）
+│   └── システム構成図.png
+│
 ├── .github/workflows/
+│   ├── check.yml               # lintと型チェック
 │   └── deploy.yml              # CI/CDパイプライン
 │
 ├── turbo.json                  # Turborepo設定
@@ -282,7 +287,7 @@ GitHub Actions で R2 のオブジェクト削除を行うため、**R2のS3互�
 `master` ブランチへのプッシュで自動的にデプロイされます。
 
 **デプロイフロー**:
-1. **Turborepoキャッシュの復元** - 高速ビルド
+1. **lintと型チェック** - 失敗したらデプロイしない（`check.yml`。プルリクエストでも実行）
 2. **pnpm依存関係のインストール** - `pnpm install --frozen-lockfile`
 3. **Backend Workerのビルド・デプロイ** - `portfolio-api`
 4. **Frontend Workerのビルド・デプロイ** - `home`
@@ -383,7 +388,7 @@ export const NEXT_PUBLIC_BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https:/
 
 ```bash
 # 1. リポジトリのクローン
-git clone https://github.com/yourusername/fox-homepage-mk1.git
+git clone https://github.com/TweeTeaFOX223/fox-homepage-mk1.git
 cd fox-homepage-mk1
 
 # 2. 依存関係のインストール
@@ -392,10 +397,13 @@ pnpm install
 # 3. 環境変数の設定
 cd apps/api
 cp .dev.vars.example .dev.vars
-# .dev.varsを編集してAPIトークンを設定
+# .dev.varsを編集してAPIトークンと、INTERNAL_API_KEY(自分で決めたランダムな文字列)を設定
+```
 
-cd ../web
-# 環境変数は wrangler.jsonc の vars に設定済み
+次に、`apps/web/.env.local` を作り、`.dev.vars` と同じ値の `INTERNAL_API_KEY` を書きます。設定しないと、記事とリポジトリの一覧が空になります。
+
+```bash
+INTERNAL_API_KEY=（apps/api/.dev.vars と同じ値）
 ```
 
 ### 開発サーバーの起動
@@ -405,12 +413,23 @@ cd ../web
 pnpm dev
 ```
 
+### lintと型チェック
+
+```bash
+pnpm lint
+pnpm type-check
+```
+
 ### 手動デプロイ
 
 ```bash
 # フロントとバックが両方デプロイされます
-pnpm deploy
+# (runを省いた pnpm deploy は、pnpmの別の機能が動くので使えません)
+pnpm run deploy
 ```
+
+- OpenNextのビルドがWindowsでは失敗するため、WSLなどのLinux環境で実行してください
+- 手動デプロイでは、R2のISRキャッシュは削除されません
 
 
 

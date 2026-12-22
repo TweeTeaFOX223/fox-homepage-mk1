@@ -63,9 +63,9 @@ export function getApiEnv(): Env {
     // Cloudflare context からバインディングを取得
     const { env } = getCloudflareContext();
     // Service Bindingを型アサーションで取得
-    const cloudflareEnv = env as any;
+    const cloudflareEnv = env as { API?: Fetcher };
     return {
-      API: cloudflareEnv.API as Fetcher | undefined,
+      API: cloudflareEnv.API,
       INTERNAL_API_KEY: process.env.INTERNAL_API_KEY || '',
     };
   } catch {
