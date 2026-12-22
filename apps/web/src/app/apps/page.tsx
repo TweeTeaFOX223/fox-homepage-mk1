@@ -4,7 +4,7 @@ import { NEXT_PUBLIC_BASE_URL } from "../../../config";
 
 export const metadata = {
   metadataBase: new URL(NEXT_PUBLIC_BASE_URL),
-  title: "公開中のアプリ - T2フォックスのホームページ",
+  title: "公開中のアプリ",
   description: "公開中のアプリ一覧です。",
   openGraph: {
     title: "公開中のアプリ - T2フォックスのホームページ",

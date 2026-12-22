@@ -4,7 +4,7 @@ import { NEXT_PUBLIC_BASE_URL, ZENN_USERNAME } from "../../../config";
 
 export const metadata = {
   metadataBase: new URL(NEXT_PUBLIC_BASE_URL),
-  title: "記事一覧 - T2フォックスのホームページ",
+  title: "記事一覧",
   description: "ZennとQiitaに投稿している開発技術に関する記事の一覧です。",
   openGraph: {
     title: "記事一覧 - T2フォックスのホームページ",

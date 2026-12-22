@@ -32,7 +32,7 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(NEXT_PUBLIC_BASE_URL),
-    title: `${app.name} - T2フォックスのホームページ`,
+    title: app.name,
     description: app.description,
     openGraph: {
       title: `${app.name} - T2フォックスのホームページ`,

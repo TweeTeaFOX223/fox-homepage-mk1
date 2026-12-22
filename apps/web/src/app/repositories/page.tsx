@@ -4,7 +4,7 @@ import { NEXT_PUBLIC_BASE_URL, GITHUB_USERNAME } from "../../../config";
 
 export const metadata = {
   metadataBase: new URL(NEXT_PUBLIC_BASE_URL),
-  title: "制作物一覧 - T2フォックスのホームページ",
+  title: "制作物一覧",
   description: "GitHub上で公開している制作物の一覧です。",
   openGraph: {
     title: "制作物一覧 - T2フォックスのホームページ",
