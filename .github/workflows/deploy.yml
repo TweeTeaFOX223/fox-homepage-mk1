@@ -6,7 +6,6 @@
 #
 # 主な機能:
 # - デプロイ前のlintと型チェック（check.yml）
-# - OpenNext誤検出の回避（モノレポ対応）
 # - R2バケットのISRキャッシュクリア
 # - 並列ジョブ実行によるデプロイ時間短縮
 # ============================================================
@@ -137,34 +136,7 @@ jobs:
         run: pnpm run build
 
       # ----------------------------------------------------------
-      # ステップ6: OpenNextパッケージの一時的な隠蔽
-      # ----------------------------------------------------------
-      # 目的: Wranglerの誤検出を防ぐ（モノレポ特有の問題）
-      #
-      # 背景:
-      # - Wranglerはnode_modules/@opennextjsの存在を検出すると、
-      #   すべてのWorkerをOpenNextプロジェクトとして扱おうとする
-      # - apps/apiは純粋なHono Workerなので、誤検出されると失敗する
-      #
-      # 解決策:
-      # - デプロイ前に一時的にディレクトリ名を変更
-      # - @opennextjs → @opennextjs-hidden
-      # - Wranglerの検出ロジックから隠す
-      #
-      # 参考: Wranglerの公式ドキュメントにはこの問題の記載なし（独自対応）
-      # ----------------------------------------------------------
-      - name: Temporarily hide OpenNext package from API
-        run: |
-          # ディレクトリが存在する場合のみリネーム
-          if [ -d "node_modules/@opennextjs" ]; then
-            mv node_modules/@opennextjs node_modules/@opennextjs-hidden
-            echo "✓ OpenNext package hidden successfully"
-          else
-            echo "⚠ OpenNext package not found (skipping)"
-          fi
-
-      # ----------------------------------------------------------
-      # ステップ7: Backend Workerのデプロイ
+      # ステップ6: Backend Workerのデプロイ
       # ----------------------------------------------------------
       # 目的: Hono.js APIをCloudflare Workersにデプロイ
       #
@@ -198,30 +170,6 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           NODE_ENV: production
-
-      # ----------------------------------------------------------
-      # ステップ8: OpenNextパッケージの復元
-      # ----------------------------------------------------------
-      # 目的: 次のジョブ（deploy-web）のためにパッケージを元に戻す
-      #
-      # if: always()
-      # - 前のステップが失敗しても必ず実行
-      # - デプロイ失敗時にもクリーンアップを保証
-      #
-      # 理由:
-      # - GitHub Actionsは同じランナーを使い回す可能性がある
-      # - 次回実行時に影響を与えないようにクリーンアップ
-      # ----------------------------------------------------------
-      - name: Restore OpenNext package
-        if: always()
-        run: |
-          # 隠蔽されたディレクトリが存在する場合のみ復元
-          if [ -d "node_modules/@opennextjs-hidden" ]; then
-            mv node_modules/@opennextjs-hidden node_modules/@opennextjs
-            echo "✓ OpenNext package restored successfully"
-          else
-            echo "⚠ Hidden package not found (skipping)"
-          fi
 
   # ============================================================
   # Job 2: Frontend Worker のデプロイ
@@ -496,30 +444,25 @@ jobs:
 # トラブルシューティング
 # ============================================================
 #
-# Q1: "OpenNext project detected" エラーが出る
-# A1: "Temporarily hide OpenNext package" ステップが正常に動作していません
-#     - node_modules/@opennextjsディレクトリが存在するか確認
-#     - mv コマンドの出力ログを確認
-#
-# Q2: R2キャッシュクリアが失敗する
-# A2: 以下を確認してください
+# Q1: R2キャッシュクリアが失敗する
+# A1: 以下を確認してください
 #     - CLOUDFLARE_API_TOKENにR2権限が含まれているか
 #     - next-cache-bucketが作成されているか（初回は手動作成が必要）
 #
-# Q3: デプロイ後も古いコンテンツが表示される
-# A3: 以下の原因が考えられます
+# Q2: デプロイ後も古いコンテンツが表示される
+# A2: 以下の原因が考えられます
 #     - R2キャッシュクリアが失敗している → ログを確認
 #     - ブラウザキャッシュ → Ctrl+F5でハードリロード
 #     - Cloudflare CDNキャッシュ → Dashboard → Caching → Purge Everything
 #
-# Q4: ビルドが遅い
-# A4: 以下を確認してください
+# Q3: ビルドが遅い
+# A3: 以下を確認してください
 #     - Turborepoキャッシュが有効か → ログで "cache hit" を確認
 #     - Next.jsキャッシュが有効か → .next/cache/ の復元ログを確認
 #     - 依存関係が変更されていないか → pnpm-lock.yaml の差分を確認
 #
-# Q5: Service Bindingが動作しない
-# A5: 以下を確認してください
+# Q4: Service Bindingが動作しない
+# A4: 以下を確認してください
 #     - Backend Worker (portfolio-api) が先にデプロイされているか
 #     - wrangler.jsoncのservices設定が正しいか
 #     - Cloudflare Dashboard → Workers → home → Settings → Bindings を確認
