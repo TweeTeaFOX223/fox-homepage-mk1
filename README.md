@@ -33,7 +33,6 @@
   - [🚀 デプロイ](#-デプロイ)
     - [自動デプロイ (GitHub Actions)](#自動デプロイ-github-actions)
   - [デプロイ\&ビルド(CI/CD) の注意点](#デプロイビルドcicd-の注意点)
-    - [Wrangler OpenNext 誤検出の回避](#wrangler-opennext-誤検出の回避)
     - [ビルド時の API 呼び出しエラーの回避](#ビルド時の-api-呼び出しエラーの回避)
   - [🛠️ ローカル開発](#️-ローカル開発)
     - [前提条件](#前提条件)
@@ -298,32 +297,6 @@ OpenNext はデプロイ時にR2へISRキャッシュを自動作成するため
 そのため、キャッシュ削除は **デプロイ後** に実行する必要があります。  
 
 ## デプロイ&ビルド(CI/CD) の注意点
-
-### Wrangler OpenNext 誤検出の回避
-
-モノレポ環境では、GitHub ActionsのWrangler が `node_modules/@opennextjs/cloudflare` の存在を検出して、すべてのWorkerをOpenNextプロジェクトとして扱おうとする問題があります。公式ドキュメントを見ても原因わからなかったので、手動で色々と検証した結果、以下の方法で解決できると判明しました。
-
-**問題**:
-- `apps/api` は純粋な Hono Worker ですが、ルートの `node_modules/@opennextjs` を参照して OpenNext として誤検出される
-- エラーメッセージ: `"OpenNext project detected, calling 'opennextjs-cloudflare deploy'"`
-
-**回避策** (`.github/workflows/deploy.yml` で実装済み):
-```yaml
-# API デプロイ前に @opennextjs パッケージを一時的に隠す
-- name: Temporarily hide OpenNext package from API
-  run: |
-    if [ -d "node_modules/@opennextjs" ]; then
-      mv node_modules/@opennextjs node_modules/@opennextjs-hidden
-    fi
-
-# デプロイ後に復元
-- name: Restore OpenNext package
-  if: always()
-  run: |
-    if [ -d "node_modules/@opennextjs-hidden" ]; then
-      mv node_modules/@opennextjs-hidden node_modules/@opennextjs
-    fi
-```
 
 ### ビルド時の API 呼び出しエラーの回避
 
